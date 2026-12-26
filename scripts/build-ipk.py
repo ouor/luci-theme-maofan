@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Build architecture-independent opkg packages without an SDK. Native APKs: use SDK Makefiles."""
-from pathlib import Path
+"""Build architecture-independent opkg packages without an SDK. For .apk see scripts/build-apk.sh."""
+from pathlib import Path, PurePosixPath
 import io
 import tarfile
 import hashlib
 import time
+import i18n
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'dist'
 OUT.mkdir(exist_ok=True)
-VERSION = '1.3.4-r1'
+VERSION = '1.3.4-r3'
 BUILD_MTIME = int(time.time())
 
 DEPS = {
@@ -17,6 +18,13 @@ DEPS = {
 	'luci-app-maofan': 'luci-base, maofan-data',
 	'luci-theme-maofan': 'luci-base',
 }
+
+# Same package names and layout as luci.mk generates from po/<lang>/
+LANGUAGES = {
+	'ko': '한국어 (Korean)',
+	'zh_Hans': '简体中文 (Chinese Simplified)',
+}
+LUCI_LANG = {'zh_Hans': 'zh-cn'}
 
 DESCRIPTIONS = {
 	'maofan-data': 'MaoFan OpenWrt telemetry collector and static IP backend',
@@ -30,11 +38,11 @@ def archive(items):
 	with tarfile.open(fileobj=b, mode='w:gz', format=tarfile.USTAR_FORMAT) as t:
 		directories = set()
 		for name, _, _ in items:
-			parent = Path(name).parent
+			parent = PurePosixPath(name).parent
 			while str(parent) not in ('.', '/'):
 				directories.add(str(parent))
 				parent = parent.parent
-		for directory in sorted(directories, key=lambda p: (len(Path(p).parts), p)):
+		for directory in sorted(directories, key=lambda p: (len(PurePosixPath(p).parts), p)):
 			info = tarfile.TarInfo('./' + directory)
 			info.type = tarfile.DIRTYPE
 			info.mode = 0o755
@@ -60,6 +68,35 @@ def is_executable(path):
 	)
 
 
+def write_ipk(pkg, deps, description, files, post, controls=()):
+	control = (
+		f'Package: {pkg}\n'
+		f'Version: {VERSION}\n'
+		f'Architecture: all\n'
+		f'Depends: {deps}\n'
+		f'Section: luci\n'
+		f'License: Apache-2.0\n'
+		f'Description: {description}\n'
+		f'Installed-Size: {sum(len(x[1]) for x in files)}\n'
+	)
+	controls = [
+		('./control', control.encode(), 0o644),
+		('./postinst', post.encode(), 0o755),
+		*controls,
+	]
+	result = archive([
+		('./debian-binary', b'2.0\n', 0o644),
+		('./control.tar.gz', archive(controls), 0o644),
+		('./data.tar.gz', archive(files), 0o644),
+	])
+	path = OUT / f'{pkg}_{VERSION}_all.ipk'
+	path.write_bytes(result)
+	print(path.name, len(result))
+
+
+for old in OUT.glob('*.ipk'):
+	old.unlink()
+
 for pkg, deps in DEPS.items():
 	src = ROOT / 'packages' / pkg
 	files = []
@@ -73,20 +110,9 @@ for pkg, deps in DEPS.items():
 			rel = f.relative_to(base)
 			if any(part.startswith('.') for part in rel.parts):
 				continue
-			path = prefix + str(rel)
+			path = prefix + rel.as_posix()
 			mode = 0o755 if is_executable(path) else 0o644
 			files.append(('./' + path, f.read_bytes(), mode))
-
-	control = (
-		f'Package: {pkg}\n'
-		f'Version: {VERSION}\n'
-		f'Architecture: all\n'
-		f'Depends: {deps}\n'
-		f'Section: luci\n'
-		f'License: Apache-2.0\n'
-		f'Description: {DESCRIPTIONS.get(pkg, "MaoFan OpenWrt package")}\n'
-		f'Installed-Size: {sum(len(x[1]) for x in files)}\n'
-	)
 
 	post = '#!/bin/sh\n[ -n "${IPKG_INSTROOT:-}" ] && exit 0\n'
 	if pkg == 'luci-theme-maofan':
@@ -100,11 +126,7 @@ for pkg, deps in DEPS.items():
 		post += '/etc/init.d/maofan-collector restart >/dev/null 2>&1 || true\n'
 	post += 'exit 0\n'
 
-	controls = [
-		('./control', control.encode(), 0o644),
-		('./postinst', post.encode(), 0o755),
-	]
-
+	controls = []
 	if pkg == 'maofan-data':
 		controls.append(('./conffiles', b'/etc/config/maofan\n', 0o644))
 		prerm = (
@@ -132,18 +154,23 @@ for pkg, deps in DEPS.items():
 		)
 		controls.append(('./postrm', rm.encode(), 0o755))
 
-	result = archive([
-		('./debian-binary', b'2.0\n', 0o644),
-		('./control.tar.gz', archive(controls), 0o644),
-		('./data.tar.gz', archive(files), 0o644),
-	])
-	path = OUT / f'{pkg}_{VERSION}_all.ipk'
-	path.write_bytes(result)
-	print(path.name, len(result))
+	write_ipk(pkg, deps, DESCRIPTIONS[pkg], files, post, controls)
+
+for pkg, name in i18n.CATALOGS.items():
+	for lang, title in LANGUAGES.items():
+		code = LUCI_LANG.get(lang, lang)
+		lmo = i18n.compile_lmo(ROOT / 'packages' / pkg / 'po' / lang / f'{name}.po')
+		register = f"uci -q set luci.languages.{code.replace('-', '_')}='{title}'; uci commit luci\n"
+		write_ipk(
+			f'luci-i18n-{name}-{code}', pkg, f'{title} translation for {pkg}',
+			[(f'./usr/lib/lua/luci/i18n/{name}.{code}.lmo', lmo, 0o644)],
+			'#!/bin/sh\n[ -n "${IPKG_INSTROOT:-}" ] && exit 0\n' + register + 'rm -rf /tmp/luci-indexcache* /tmp/luci-modulecache\nexit 0\n',
+		)
 
 (OUT / 'SHA256SUMS').write_text(
 	''.join(
 		hashlib.sha256(f.read_bytes()).hexdigest() + '  ' + f.name + '\n'
 		for f in sorted(OUT.glob('*.ipk'))
-	)
+	),
+	newline='\n',
 )
