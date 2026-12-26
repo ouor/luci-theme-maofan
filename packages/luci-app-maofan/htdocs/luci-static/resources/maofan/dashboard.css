@@ -3468,13 +3468,14 @@ html[data-darkmode="true"] .mf-cg-tooltip {
    B-mode '.is-temp-stack': 48px right-aligned pct matching 52.3℃ right-aligned temperature values */
 .mf-hw-metric-grid {
 	display: grid;
-	grid-template-columns: 38px 36px minmax(64px, 1fr) 114px;
+	grid-template-columns: 54px 36px minmax(64px, 1fr) 114px;
 	align-items: center;
 	gap: 10px;
 }
 
 .mf-hw-metric-grid .mf-hw-label {
 	min-width: 0;
+	white-space: nowrap;
 }
 
 .mf-hw-metric-grid .mf-hw-pct {
@@ -3484,7 +3485,7 @@ html[data-darkmode="true"] .mf-cg-tooltip {
 }
 
 .mf-hw-card.is-temp-stack .mf-hw-metric-grid {
-	grid-template-columns: 38px 48px minmax(64px, 1fr) 114px;
+	grid-template-columns: 54px 48px minmax(64px, 1fr) 114px;
 }
 
 .mf-hw-card.is-temp-stack .mf-hw-metric-grid .mf-hw-pct {
@@ -3599,6 +3600,7 @@ html[data-darkmode="true"] .mf-cg-tooltip {
 
 .mf-quick-item {
 	display: flex;
+	word-break: keep-all;
 	align-items: center;
 	gap: 8px;
 	padding: 11px 12px;
@@ -3622,7 +3624,7 @@ html[data-darkmode="true"] .mf-cg-tooltip {
 		gap: 10px;
 	}
 	.mf-hw-metric-grid {
-		grid-template-columns: 36px 36px minmax(46px, 1fr) 108px;
+		grid-template-columns: 52px 36px minmax(46px, 1fr) 108px;
 		gap: 6px;
 	}
 }
@@ -3739,7 +3741,7 @@ html[data-darkmode="true"] .mf-cg-tooltip {
 /* Temperature gauges: classic 2-col ('grid', default) and aligned B-mode ('stack') */
 .mf-hw-temp-grid {
 	display: grid;
-	grid-template-columns: 38px minmax(0, 1fr);
+	grid-template-columns: minmax(54px, max-content) minmax(0, 1fr);
 	align-items: center;
 	gap: 10px;
 }

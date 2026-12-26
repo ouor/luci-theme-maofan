@@ -1110,10 +1110,6 @@ msgid "Wireless RF chip temperature"
 msgstr ""
 
 #: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
-msgid "This device does not report temperature"
-msgstr ""
-
-#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
 msgid "Enabled"
 msgstr ""
 

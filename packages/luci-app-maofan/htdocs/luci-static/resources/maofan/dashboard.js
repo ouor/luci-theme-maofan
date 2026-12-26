@@ -869,7 +869,7 @@ function mount(root, api) {
 
 	var css = document.createElement('link');
 	css.rel = 'stylesheet';
-	css.href = (typeof L !== 'undefined' ? L.resource() : '/resources') + '/maofan/dashboard.css?v=' + VERSION + '-1';
+	css.href = (typeof L !== 'undefined' ? L.resource() : '/resources') + '/maofan/dashboard.css?v=' + VERSION + '-3';
 	document.head.appendChild(css);
 	root.classList.add('mf-dashboard');
 
@@ -2706,8 +2706,7 @@ function mount(root, api) {
 			}).join(' · ');
 			tempNodes.push(makeTempGauge('Wi-Fi', _('Wi-Fi radio'), temps.wifi, wTip ? _('%s · Wireless RF chip temperature').format(wTip) : _('Wireless RF chip temperature')));
 		}
-		if (!tempNodes.length)
-			tempNodes.push(el('span', 'mf-note', _('This device does not report temperature')));
+		ui.tempGrid.parentNode.style.display = tempNodes.length ? '' : 'none';
 		ui.hwCard.classList.toggle('is-temp-stack', tempLayout === 'stack');
 		ui.tempGrid.className = 'mf-temp-grid' + (tempLayout === 'stack' ? ' is-stack' : (tempNodes.length <= 1 ? ' is-single' : ''));
 		ui.tempGrid.replaceChildren.apply(ui.tempGrid, tempNodes);

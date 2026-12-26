@@ -1740,7 +1740,7 @@ function createConnectionsModal(hostRoot, api, helpers) {
 
 				var srcAddr = e.src_ip + (e.src_port != null ? (':' + e.src_port) : '');
 				var srcTd = add(el('td', 'mf-cm-src'), [
-					el('strong', 'mf-cm-dev', e.device_name || e.src_ip),
+					el('strong', 'mf-cm-dev', core.backendText(e.device_name) || e.src_ip),
 					el('span', 'mf-cm-addr', srcAddr)
 				]);
 
@@ -1886,6 +1886,7 @@ function createConnectionsModal(hostRoot, api, helpers) {
 				view: viewMode
 			});
 			if (isOpen && seq === requestSeq && res && res.summary) {
+				(res.devices || []).forEach(function(d) { d.name = core.backendText(d.name); });
 				lastRes = res;
 				renderData(res);
 			}

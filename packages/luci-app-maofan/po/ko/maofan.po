@@ -116,7 +116,7 @@ msgstr "LAN 호스트"
 #: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
 #: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
 msgid "Router itself"
-msgstr "공유기 자체"
+msgstr "공유기"
 
 #: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
 msgid "Invalid import request"
@@ -851,7 +851,7 @@ msgstr "무선 네트워크"
 
 #: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
 msgid "Network interfaces"
-msgstr "네트워크 인터페이스"
+msgstr "인터페이스"
 
 #: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
 msgid "Firewall"
@@ -1114,10 +1114,6 @@ msgstr "%s · 무선 칩 온도"
 #: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
 msgid "Wireless RF chip temperature"
 msgstr "무선 칩 온도"
-
-#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
-msgid "This device does not report temperature"
-msgstr "온도 센서 없음"
 
 #: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
 msgid "Enabled"
