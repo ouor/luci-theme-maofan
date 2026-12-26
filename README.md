@@ -35,7 +35,7 @@ The router makes no requests to outside servers for the theme or dashboard, apar
 
 ## Install
 
-Build the packages first, or take them from the *Test & Build* workflow (`.ipk` only).
+Download the packages from [Releases](https://github.com/ouor/luci-theme-maofan/releases).
 
 OpenWrt 25.12 and newer:
 

@@ -36,6 +36,8 @@ OpenWrt용 LuCI 테마 겸 가정용 네트워크 대시보드입니다.
 
 ## 설치
 
+[릴리즈](https://github.com/ouor/luci-theme-maofan/releases)에서 패키지를 내려받습니다.
+
 OpenWrt 25.12 이상:
 
 ```sh
