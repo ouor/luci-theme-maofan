@@ -1,0 +1,2025 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Bypass router · online"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "LAN connected"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Network normal"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "LAN not connected"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "WAN not connected"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "%s actual receive rate"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "%s actual transmit rate"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Bypass router"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "LAN access"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Wired"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Wi-Fi"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Wired / unidentified"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "History"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "No encryption"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Encrypted"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Hardware acceleration"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "NSS hardware acceleration"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Acceleration disabled"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "ECM acceleration"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "SFE acceleration"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Software flow offloading"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "LAN network"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Fake-IP network"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "External network"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "LAN host"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Router itself"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Invalid import request"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Invalid backup JSON; missing the devices or settings field"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to write configuration"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Unknown action"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Missing a valid MAC address"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Invalid MAC address format"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to save configuration"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Invalid request format"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Invalid request parameters"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "At most 8 interfaces can be monitored"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to save configuration; check for a read-only filesystem or permission problem"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Unable to start the system command"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to write Device Gateway configuration"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to write DHCP configuration"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to synchronize Device Gateway rules; the original configuration was restored"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Static IP binding removed; the device will use dynamic assignment again"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Enter a valid IPv4 address (for example 192.168.1.100)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "The Device Gateway plugin is currently disabled. Enable it on the Device Gateway page before saving."
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "The selected gateway preset does not exist; refresh and try again"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Invalid DNS mode"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Custom DNS cannot be empty; enter at least one IPv4 address"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "This MAC belongs to a multi-MAC static lease; adjust it separately on the DHCP/DNS page"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Hostname must be a string"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Hostnames may only contain letters, digits and hyphens; Chinese characters, spaces and special characters are not allowed (may be left empty)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to reload dnsmasq; the original configuration has been restored"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to update the existing system static lease"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Unable to create the Device Gateway rule"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to save Device Gateway configuration"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to synchronize rules; the original configuration was preserved"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Static IP configuration applied; it will take effect after the device reconnects or renews its lease"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "This MAC belongs to a multi-MAC static lease; edit it on the DHCP/DNS page"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Unable to create the DHCP static lease"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to reload dnsmasq; the original configuration was restored"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Static IP saved and applied; it will take effect after the device reconnects or renews its lease"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Current period"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "This month"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Today"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Last 7 days"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Invalid interface name: %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Invalid custom DNS address: %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "IP %s is already used by static lease \"%s\""
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "IP %s is already used by Device Gateway rule \"%s\""
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Wi-Fi · %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "USB device %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d days %d hours"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d hours %d minutes"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Recently online"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Just went offline"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d minutes ago · %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d hours ago · %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Yesterday at %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d days ago · %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "1 core"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "2 cores"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "4 cores"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "6 cores"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "8 cores"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "12 cores"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "16 cores"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "PPPoE dial-up"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "DHCP"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Static IP"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Unknown protocol"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Basic mode · 20 MHz"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Disconnected"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgctxt "maofan"
+msgid "Connected"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Status: %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Wireless signal: %s dBm"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Rates are estimated over a 30-second interval and are affected by hardware acceleration"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Download"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Upload"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Today %s - %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Today · %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Day %d"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Hourly household upstream and downstream traffic today"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Daily upstream and downstream traffic for the whole household over the last 7 days"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Household total"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Today's hourly statistics have been enabled and will automatically accumulate with household data usage."
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Statistics for the last 7 days are enabled and accumulate automatically with household traffic"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Upstream and downstream traffic over the last %d minutes"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Collecting live traffic…"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "MaoFan theme and dashboard settings"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Close"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Example: wan1, wan2, or an interface name such as eth0"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Automatically detect single or multiple WANs. Bypass routers fall back to LAN automatically; interfaces can also be specified manually."
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Left sidebar (default, supports 68px collapsible icon bar)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Top navigation bar (horizontal desktop menu, full-width content)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Two columns side by side (default, compact single row)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Vertical alignment (same width as CPU / memory / storage)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Leave empty to use the system firmware name (such as OpenWrt / ImmortalWrt)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Images in /www/luci-static/maofan/background/ (default)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Built-in gradient"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Download backup"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Restore from backup"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "View configuration backup instructions"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "View backup instructions"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Backs up custom device names, icons, access types, and saved theme/dashboard settings. After reinstalling or replacing the router, restore them from this JSON file."
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Configuration backup and restore"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "The current backend does not support export yet"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Export failed"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Theme configuration exported with %d custom device records"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Export failed: %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Backup file is too large (maximum 64 KB)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "The current backend does not support import yet"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "JSON is missing the devices or settings field"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Import failed"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Import successful: restored %d custom device records"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Import successful: restored %d custom device records and theme configuration"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Import successful: restored %d custom device records and theme configuration; reopen settings to view the restored values"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Import failed: %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Monitored uplink interfaces"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Navigation bar position"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Temperature display layout"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Custom brand title"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Login page wallpaper mode"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "View the MaoFan theme GitHub project page"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "GitHub project homepage"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Made with love · buy the author a coffee"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Support the author"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/view/maofan/overview.js
+msgid "Cancel"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Save and apply"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Auto detect (recommended: supports single/multi-WAN and bypass routers)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Online"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "(bypass router mode · %s)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "(%s)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "LAN (forced bypass routing mode)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Custom interface list (for example wan1,wan2)…"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Saving…"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Save failed"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Saved and applied; collecting uplink data again…"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Saved and applied"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Save failed: %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/view/maofan/overview.js
+msgid "Reboot router"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Reboot failed: %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Network test in progress"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Uptime —"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Download speed"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "WAN actual receive rate"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Upload speed"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "WAN actual transmit rate"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Connected devices"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "View connections ›"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Physical interface"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Real-time traffic"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "15 minutes"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "7 days"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Default gateway"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Gateway latency"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "DNS server"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Internet access"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Online 0"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Offline 0"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "By real-time rate"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Active first · prevents flicker while idle"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "By total traffic"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Sort by total traffic for today / this month in descending order"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "By name"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "By device name"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Alphabetical order"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Switch client sorting method"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Clear filter ×"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgctxt "maofan"
+msgid "Device"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Access type"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Last seen"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Today's traffic"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "No devices found yet"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Neither nlbwmon nor kernel conntrack accounting was detected, so per-device traffic statistics are unavailable."
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Do not show again in this session"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Close notice"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Memory"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Storage"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Temperature"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Router status"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Manage ›"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Wireless network"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Network interfaces"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Firewall"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "System log"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Software packages"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Common actions"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Total today: %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "7-day total: %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Last access"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%s · signal %s dBm"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Collapse list"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Show all %d offline clients"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Show all %d online clients"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Full duplex"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Half-duplex"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Connected · %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "USB device"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "No device inserted"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%s (%s) · %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Connected %d / %d"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Channel %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Click to clear the filter and show all online devices"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Click to view devices connected to %s (%s)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "0 devices"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Dual WAN normal"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Multi-WAN normal (%d/%d)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "WAN partially online (%d/%d · %s offline)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Neither WAN is connected"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Uptime %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%s offline"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Aggregated multi-WAN receive rate"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Aggregated multi-WAN transmit rate"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Wi-Fi %d · Wired %d"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "(online)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "(offline)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Offline"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Bypass routing: access to the upstream network via the LAN port · %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Internet access method: %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "ICMP round-trip latency from the router to the default gateway %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Unavailable"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Testing"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Gateway is not responding to ICMP (possibly disabled upstream)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Waiting for the first gateway latency probe"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Click to copy the IPv6 address"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Copied ✓"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Click to copy the IPv6 PD prefix"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Prefix copied ✓"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "No address obtained"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%s traffic"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Online %d"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Offline %d"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Showing only devices connected to %s (%s): %d devices"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "No offline client records"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "No online devices on this wireless network"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "No online clients at the moment"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "SFE fast forwarding"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Hardware flow offloading"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%s is enabled; some accelerated traffic may bypass kernel accounting, causing real-time rates or per-device traffic to be underestimated or overestimated."
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Used %s · available %s · total %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "(Insufficient space)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Remaining %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Used %s · remaining %s · total %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "CPU cores"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "CPU sensor temperature (healthy range < 62°C)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Wi-Fi radio"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%s · Wireless RF chip temperature"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Wireless RF chip temperature"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "This device does not report temperature"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Enabled"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Disabled"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Not tested"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%s acceleration"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%s default"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Traffic acceleration"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%s enabled (best performance)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Currently using %s (software acceleration; hardware acceleration disabled)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Hardware acceleration, SFE, and software flow offloading are disabled"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Congestion control"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%s TCP congestion control enabled"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Currently using the kernel default algorithm %s; BBR is disabled"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "No TCP congestion control algorithm detected"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Data interface unavailable"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Data update failed: %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Loading router data…"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%d core"
+msgid_plural "%d cores"
+msgstr[0] ""
+msgstr[1] ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%d device ›"
+msgid_plural "%d devices ›"
+msgstr[0] ""
+msgstr[1] ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Auto"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Phone"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Laptop"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Desktop"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Tablet"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "TV"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Router/AP"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Speaker"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Game console"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Camera"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Printer"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Air conditioner appliance"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Container/VM"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Smart home"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d minutes"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Established"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgctxt "maofan"
+msgid "Active"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Closing"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Connecting"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Unknown"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Excellent"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Good"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Fair"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgctxt "maofan"
+msgid "Weak"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Recent device traffic trend"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Collecting trend data…"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Bar chart of daily upstream and downstream traffic over the last 7 days"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Total"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Daily statistics for the last 7 days are enabled and accumulate automatically with traffic"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Real-time connection monitoring"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "— total"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Graph"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Connection list"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Refresh"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "TCP connection"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "UDP connection"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Other protocols"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Connection pool usage"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Filter connections by device"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "All devices"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "All"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Connection status"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Destination grouping"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Destination IP"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "IP:port"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "/24 subnet"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Line width"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "By connection count"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Statistics scope"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "External only"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Include intranet"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Reorder nodes"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Restore defaults"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Filter"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Click to clear the current device filter and show all devices again"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Search device name, IP, or port…"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Protocol"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Source device"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Destination address"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Status"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Timeout"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Traffic"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Loading real-time connections…"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Resume refresh"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Pause refresh"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Acceleration ×%d"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Connecting ×%d"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "There are no connection relationships to display under the current filter conditions"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Protocols, filters, or search terms can be adjusted"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Switch to \"include intranet\""
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Device-to-server connection graph"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "LAN devices · %d"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Destination servers · %d"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "View details"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Unhighlight"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Click the node again to view details"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d connections (TCP %d / UDP %d)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Total %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Silence for now"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Line width=rate"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Line width=traffic"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Line width=connections"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d devices → %d destinations · %d collapsed"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d devices → %d destinations"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%s · intranet included"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%s · Click to highlight / click again to view details"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Auto-refresh paused"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Auto-refresh every %d seconds"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%s · collecting first-round speed..."
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%s · kernel byte statistics are not enabled; displayed by number of connections"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Matched %d connections; displaying %d entries"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Total %s entries"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Established %d · closing %d"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Active sessions %d"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "ICMP / other"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "View only: %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "There are no active connections under the current filter criteria"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Remote %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%s devices"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "View all %s active devices (total %s connections)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Failed to read connections: %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Device details"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Edit name, access type, and icon"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Active online"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Copied"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Enter a custom name (leave empty to restore default)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Auto detect (default)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Wi-Fi (wireless AP/Mesh)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Save"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgctxt "maofan"
+msgid "Device name"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Device icon"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "↓ Current download"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "↑ Current upload"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Downloads this month"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Uploads this month"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Total this month"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Real-time trends"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Traffic and statistics"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Connection quality"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "IPv6 address"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Allocation method"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Original hostname"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Network information"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Dynamic allocation"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "DHCP settings ›"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Static IP assignment"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Loading static IP configuration…"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "For example, 192.168.1.100"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Optional; letters, digits and hyphens only"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Device Gateway"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Follow default"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Ali DNS (223.5.5.5 / 223.6.6.6)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Tencent DNS (119.29.29.29)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Custom DNS"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Multiple addresses are separated by spaces or commas, such as 223.5.5.5, 119.29.29.29"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "DNS server address"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Static IPv4 address"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Hostname (optional)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Unbind static binding"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Collapse"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "View connections for this device"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Enter a name (leave empty to restore: %s)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Bound"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Device Gateway ›"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "For example %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Follow main router (not specified)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "The saved hostname contains invalid Chinese or special characters, which may break dnsmasq; use letters, digits or hyphens, or clear it and save again."
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "The Device Gateway plugin is globally disabled. Enable it on the Device Gateway page before saving."
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Failed to read static IP configuration"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Read failed: %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Enter a valid IPv4 address, for example 192.168.1.100"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Applying…"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Unbinding…"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Static binding removed"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Static IP configuration applied"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Unbind failed: %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "7-day downloads"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "7-day upload"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "7-day total"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%s download"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%s upload"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%s total"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "● Offline"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "● Active and online"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "● Sleep/standby"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Offline device"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Last seen: %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Connected for %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Wi-Fi · 5 GHz"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Wi-Fi · 2.4 GHz"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Wi-Fi access"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Wired access"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "DHCP remaining %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Static binding configured"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "No DHCP lease"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Offline status"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Last access: %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "DHCP status"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Static binding"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Lease active"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "No active lease"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Wireless connection quality"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Signal strength"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Background noise %s dBm"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Wireless signal strength"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Wireless specifications"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "↑ %d Mbps · negotiated physical rate"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Negotiated physical rate"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Active connections"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "View details ›"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Manual"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Interface %s"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "DHCP static binding"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "DHCP dynamic allocation"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Static address / unknown"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "View connections for this device (%d)"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d connection"
+msgid_plural "%d connections"
+msgstr[0] ""
+msgstr[1] ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d destination"
+msgid_plural "%d destinations"
+msgstr[0] ""
+msgstr[1] ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d device"
+msgid_plural "%d devices"
+msgstr[0] ""
+msgstr[1] ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d entry"
+msgid_plural "%d entries"
+msgstr[0] ""
+msgstr[1] ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Matched %d connection"
+msgid_plural "Matched %d connections"
+msgstr[0] ""
+msgstr[1] ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Showing %d matching connection"
+msgid_plural "Showing %d matching connections"
+msgstr[0] ""
+msgstr[1] ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/view/maofan/overview.js
+msgid "The network will be temporarily disconnected during reboot. Continue?"
+msgstr ""
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/view/maofan/overview.js
+msgid "Confirm reboot"
+msgstr ""
+
+#: packages/luci-app-maofan/root/usr/share/luci/menu.d/zzz-luci-app-maofan.json
+msgid "Home"
+msgstr ""

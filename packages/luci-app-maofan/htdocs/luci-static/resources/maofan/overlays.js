@@ -149,12 +149,12 @@ function formatStateLabel(entry) {
 	if (s === 'ESTABLISHED')
 		return { text: _('Established'), cls: 'ok' };
 	if (s === 'ASSURED' || s === 'ACTIVE')
-		return { text: _('Active'), cls: 'ok' };
+		return { text: _('Active', 'maofan'), cls: 'ok' };
 	if (s === 'TIME_WAIT' || s === 'CLOSE_WAIT' || s === 'FIN_WAIT' || s === 'LAST_ACK' || s === 'CLOSE')
 		return { text: _('Closing'), cls: 'warn' };
 	if (s === 'SYN_SENT' || s === 'SYN_RECV')
 		return { text: _('Connecting'), cls: 'info' };
-	return { text: s || _('Active'), cls: 'muted' };
+	return { text: s || _('Active', 'maofan'), cls: 'muted' };
 }
 
 function signalQuality(dbm) {
@@ -166,7 +166,7 @@ function signalQuality(dbm) {
 		return { bars: 3, text: _('Good'), cls: 'ok' };
 	if (dbm >= -80)
 		return { bars: 2, text: _('Fair'), cls: 'warn' };
-	return { bars: 1, text: _('Weak'), cls: 'danger' };
+	return { bars: 1, text: _('Weak', 'maofan'), cls: 'danger' };
 }
 
 function createSignalBarsSvg(bars, cls) {
@@ -2127,7 +2127,7 @@ function createDeviceDrawer(hostRoot, api, helpers, callbacks) {
 	saveEditBtn.onclick = saveDeviceCustomization;
 
 	var editPanel = add(el('div', 'mf-dr-edit-panel'), [
-		el('div', 'mf-dr-edit-label', _('Device name')),
+		el('div', 'mf-dr-edit-label', _('Device name', 'maofan')),
 		editNameInput,
 		el('div', 'mf-dr-edit-label', _('Access type')),
 		editAccessSelect,

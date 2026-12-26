@@ -1,0 +1,2031 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-maofan\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n == 1 ? 0 : 1;\n"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Bypass router · online"
+msgstr "보조 라우터 · 온라인"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "LAN connected"
+msgstr "LAN 연결됨"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Network normal"
+msgstr "인터넷 정상"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "LAN not connected"
+msgstr "LAN 연결 안 됨"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "WAN not connected"
+msgstr "WAN 연결 안 됨"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "%s actual receive rate"
+msgstr "%s 실제 수신 속도"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "%s actual transmit rate"
+msgstr "%s 실제 송신 속도"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Bypass router"
+msgstr "보조 라우터"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "LAN access"
+msgstr "LAN 접속"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Wired"
+msgstr "유선"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Wired / unidentified"
+msgstr "유선/미확인"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "History"
+msgstr "이전 기록"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "No encryption"
+msgstr "암호 없음"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Encrypted"
+msgstr "암호화됨"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Hardware acceleration"
+msgstr "하드웨어 가속"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "NSS hardware acceleration"
+msgstr "NSS 하드웨어 가속"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Acceleration disabled"
+msgstr "가속 꺼짐"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "ECM acceleration"
+msgstr "ECM 가속"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "SFE acceleration"
+msgstr "SFE 가속"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Software flow offloading"
+msgstr "소프트웨어 플로 오프로딩"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "LAN network"
+msgstr "LAN 네트워크"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Fake-IP network"
+msgstr "Fake-IP 네트워크"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "External network"
+msgstr "외부 네트워크"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "LAN host"
+msgstr "LAN 호스트"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Router itself"
+msgstr "공유기 자체"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Invalid import request"
+msgstr "잘못된 가져오기 요청입니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Invalid backup JSON; missing the devices or settings field"
+msgstr "백업 JSON이 올바르지 않습니다. devices 또는 settings 항목이 없습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to write configuration"
+msgstr "설정을 기록하지 못했습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Unknown action"
+msgstr "알 수 없는 동작입니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Missing a valid MAC address"
+msgstr "올바른 MAC 주소가 없습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Invalid MAC address format"
+msgstr "MAC 주소 형식이 올바르지 않습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to save configuration"
+msgstr "설정을 저장하지 못했습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Invalid request format"
+msgstr "요청 형식이 올바르지 않습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Invalid request parameters"
+msgstr "요청 매개변수가 올바르지 않습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "At most 8 interfaces can be monitored"
+msgstr "인터페이스는 최대 8개까지 모니터링할 수 있습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to save configuration; check for a read-only filesystem or permission problem"
+msgstr "설정을 저장하지 못했습니다. 파일 시스템이 읽기 전용인지, 권한 문제가 있는지 확인하세요"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Unable to start the system command"
+msgstr "시스템 명령을 시작할 수 없습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to write Device Gateway configuration"
+msgstr "Device Gateway 설정을 기록하지 못했습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to write DHCP configuration"
+msgstr "DHCP 설정을 기록하지 못했습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to synchronize Device Gateway rules; the original configuration was restored"
+msgstr "Device Gateway 규칙을 동기화하지 못해 원래 설정으로 되돌렸습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Static IP binding removed; the device will use dynamic assignment again"
+msgstr "고정 IP를 해제했습니다. 이제 기기가 IP를 자동으로 할당받습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Enter a valid IPv4 address (for example 192.168.1.100)"
+msgstr "올바른 IPv4 주소를 입력하세요 (예: 192.168.1.100)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "The Device Gateway plugin is currently disabled. Enable it on the Device Gateway page before saving."
+msgstr "Device Gateway 플러그인이 꺼져 있습니다. Device Gateway 페이지에서 켠 뒤 저장하세요."
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "The selected gateway preset does not exist; refresh and try again"
+msgstr "선택한 게이트웨이 프리셋이 없습니다. 새로 고친 뒤 다시 시도하세요"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Invalid DNS mode"
+msgstr "DNS 모드가 올바르지 않습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Custom DNS cannot be empty; enter at least one IPv4 address"
+msgstr "사용자 지정 DNS가 비어 있습니다. IPv4 주소를 하나 이상 입력하세요"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "This MAC belongs to a multi-MAC static lease; adjust it separately on the DHCP/DNS page"
+msgstr "이 MAC은 여러 MAC이 묶인 고정 임대에 속해 있습니다. DHCP/DNS 페이지에서 따로 수정하세요"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Hostname must be a string"
+msgstr "호스트 이름은 문자열이어야 합니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Hostnames may only contain letters, digits and hyphens; Chinese characters, spaces and special characters are not allowed (may be left empty)"
+msgstr "호스트 이름에는 영문자, 숫자, 하이픈만 쓸 수 있습니다. 한글, 공백, 특수 문자는 쓸 수 없습니다 (비워 둬도 됩니다)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to reload dnsmasq; the original configuration has been restored"
+msgstr "dnsmasq를 다시 불러오지 못해 원래 설정으로 되돌렸습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to update the existing system static lease"
+msgstr "기존 고정 임대를 수정하지 못했습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Unable to create the Device Gateway rule"
+msgstr "Device Gateway 규칙을 만들 수 없습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to save Device Gateway configuration"
+msgstr "Device Gateway 설정을 저장하지 못했습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to synchronize rules; the original configuration was preserved"
+msgstr "규칙을 동기화하지 못해 원래 설정을 유지했습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Static IP configuration applied; it will take effect after the device reconnects or renews its lease"
+msgstr "고정 IP를 적용했습니다. 기기가 다시 연결되거나 임대를 갱신하면 반영됩니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "This MAC belongs to a multi-MAC static lease; edit it on the DHCP/DNS page"
+msgstr "이 MAC은 여러 MAC이 묶인 고정 임대에 속해 있습니다. DHCP/DNS 페이지에서 수정하세요"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Unable to create the DHCP static lease"
+msgstr "DHCP 고정 임대를 만들 수 없습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Failed to reload dnsmasq; the original configuration was restored"
+msgstr "dnsmasq를 다시 불러오지 못해 원래 설정으로 되돌렸습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Static IP saved and applied; it will take effect after the device reconnects or renews its lease"
+msgstr "고정 IP를 저장했습니다. 기기가 다시 연결되거나 임대를 갱신하면 반영됩니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Current period"
+msgstr "현재 기간"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "This month"
+msgstr "이번 달"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Today"
+msgstr "오늘"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Last 7 days"
+msgstr "최근 7일"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Invalid interface name: %s"
+msgstr "잘못된 인터페이스 이름: %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Invalid custom DNS address: %s"
+msgstr "잘못된 사용자 지정 DNS 주소: %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "IP %s is already used by static lease \"%s\""
+msgstr "IP %s은(는) 이미 고정 임대 \"%s\"에서 쓰고 있습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "IP %s is already used by Device Gateway rule \"%s\""
+msgstr "IP %s은(는) 이미 Device Gateway 규칙 \"%s\"에서 쓰고 있습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "Wi-Fi · %s"
+msgstr "Wi-Fi · %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/core.js
+msgid "USB device %s"
+msgstr "USB 장치 %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d days %d hours"
+msgstr "%d일 %d시간"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d hours %d minutes"
+msgstr "%d시간 %d분"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Recently online"
+msgstr "최근 온라인"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Just went offline"
+msgstr "방금 오프라인"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d minutes ago · %s"
+msgstr "%d분 전 · %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d hours ago · %s"
+msgstr "%d시간 전 · %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Yesterday at %s"
+msgstr "어제 %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d days ago · %s"
+msgstr "%d일 전 · %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "1 core"
+msgstr "1코어"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "2 cores"
+msgstr "2코어"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "4 cores"
+msgstr "4코어"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "6 cores"
+msgstr "6코어"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "8 cores"
+msgstr "8코어"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "12 cores"
+msgstr "12코어"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "16 cores"
+msgstr "16코어"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "PPPoE dial-up"
+msgstr "PPPoE"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "DHCP"
+msgstr "DHCP"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Static IP"
+msgstr "고정 IP"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Unknown protocol"
+msgstr "알 수 없는 프로토콜"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Basic mode · 20 MHz"
+msgstr "기본 모드 · 20 MHz"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Disconnected"
+msgstr "연결 안 됨"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgctxt "maofan"
+msgid "Connected"
+msgstr "연결됨"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Status: %s"
+msgstr "상태: %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Wireless signal: %s dBm"
+msgstr "무선 신호: %s dBm"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Rates are estimated over a 30-second interval and are affected by hardware acceleration"
+msgstr "속도는 30초 간격으로 추정하며 하드웨어 가속의 영향을 받습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Download"
+msgstr "다운로드"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Upload"
+msgstr "업로드"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Today %s - %s"
+msgstr "오늘 %s - %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Today · %s"
+msgstr "오늘 · %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Day %d"
+msgstr "%d일"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Hourly household upstream and downstream traffic today"
+msgstr "오늘 시간대별 전체 업로드·다운로드 사용량"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Daily upstream and downstream traffic for the whole household over the last 7 days"
+msgstr "최근 7일간 날짜별 전체 업로드·다운로드 사용량"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Household total"
+msgstr "전체 합계"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Today's hourly statistics have been enabled and will automatically accumulate with household data usage."
+msgstr "오늘 시간대별 통계를 켰습니다. 사용량이 생기면 자동으로 쌓입니다."
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Statistics for the last 7 days are enabled and accumulate automatically with household traffic"
+msgstr "최근 7일 통계를 켰습니다. 사용량이 생기면 자동으로 쌓입니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Upstream and downstream traffic over the last %d minutes"
+msgstr "최근 %d분간 업로드·다운로드 트래픽"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Collecting live traffic…"
+msgstr "실시간 트래픽 수집 중…"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "MaoFan theme and dashboard settings"
+msgstr "MaoFan 테마·대시보드 설정"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Close"
+msgstr "닫기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Example: wan1, wan2, or an interface name such as eth0"
+msgstr "예: wan1, wan2 또는 eth0 같은 인터페이스 이름"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Automatically detect single or multiple WANs. Bypass routers fall back to LAN automatically; interfaces can also be specified manually."
+msgstr "WAN이 하나든 여러 개든 자동으로 감지합니다. 보조 라우터는 자동으로 LAN을 사용하며, 인터페이스를 직접 지정할 수도 있습니다."
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Left sidebar (default, supports 68px collapsible icon bar)"
+msgstr "왼쪽 사이드바 (기본값, 68px 아이콘 바로 접기 가능)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Top navigation bar (horizontal desktop menu, full-width content)"
+msgstr "상단 메뉴 바 (가로 메뉴, 전체 너비)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Two columns side by side (default, compact single row)"
+msgstr "두 열로 나란히 (기본값, 한 줄로 간결하게)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Vertical alignment (same width as CPU / memory / storage)"
+msgstr "세로로 정렬 (CPU/메모리/스토리지와 같은 너비)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Leave empty to use the system firmware name (such as OpenWrt / ImmortalWrt)"
+msgstr "비워 두면 펌웨어 이름을 사용합니다 (OpenWrt, ImmortalWrt 등)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Images in /www/luci-static/maofan/background/ (default)"
+msgstr "/www/luci-static/maofan/background/ 폴더의 이미지 (기본값)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Built-in gradient"
+msgstr "내장 그라데이션"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Download backup"
+msgstr "백업 다운로드"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Restore from backup"
+msgstr "백업에서 복원"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "View configuration backup instructions"
+msgstr "설정 백업 안내 보기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "View backup instructions"
+msgstr "백업 안내 보기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Backs up custom device names, icons, access types, and saved theme/dashboard settings. After reinstalling or replacing the router, restore them from this JSON file."
+msgstr "직접 지정한 기기 이름, 아이콘, 접속 방식과 테마·대시보드 설정을 백업합니다. 공유기를 재설치하거나 교체한 뒤 이 JSON 파일로 복원하세요."
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Configuration backup and restore"
+msgstr "설정 백업 및 복원"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "The current backend does not support export yet"
+msgstr "현재 백엔드는 내보내기를 지원하지 않습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Export failed"
+msgstr "내보내기 실패"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Theme configuration exported with %d custom device records"
+msgstr "테마 설정과 기기 정보 %d개를 내보냈습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Export failed: %s"
+msgstr "내보내기 실패: %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Backup file is too large (maximum 64 KB)"
+msgstr "백업 파일이 너무 큽니다 (최대 64 KB)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "The current backend does not support import yet"
+msgstr "현재 백엔드는 가져오기를 지원하지 않습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "JSON is missing the devices or settings field"
+msgstr "JSON에 devices 또는 settings 항목이 없습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Import failed"
+msgstr "가져오기 실패"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Import successful: restored %d custom device records"
+msgstr "가져오기 완료: 기기 정보 %d개를 복원했습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Import successful: restored %d custom device records and theme configuration"
+msgstr "가져오기 완료: 기기 정보 %d개와 테마 설정을 복원했습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Import successful: restored %d custom device records and theme configuration; reopen settings to view the restored values"
+msgstr "가져오기 완료: 기기 정보 %d개와 테마 설정을 복원했습니다. 복원된 값을 보려면 설정을 다시 여세요"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Import failed: %s"
+msgstr "가져오기 실패: %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Monitored uplink interfaces"
+msgstr "모니터링할 업링크 인터페이스"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Navigation bar position"
+msgstr "메뉴 위치"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Temperature display layout"
+msgstr "온도 표시 방식"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Custom brand title"
+msgstr "제목 직접 지정"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Login page wallpaper mode"
+msgstr "로그인 화면 배경"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "View the MaoFan theme GitHub project page"
+msgstr "MaoFan 테마 GitHub 페이지 보기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "GitHub project homepage"
+msgstr "GitHub 프로젝트 페이지"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Made with love · buy the author a coffee"
+msgstr "정성껏 만들었습니다 · 제작자에게 커피 한 잔 사기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Support the author"
+msgstr "제작자 후원"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/view/maofan/overview.js
+msgid "Cancel"
+msgstr "취소"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Save and apply"
+msgstr "저장 및 적용"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Auto detect (recommended: supports single/multi-WAN and bypass routers)"
+msgstr "자동 감지 (권장: 단일/다중 WAN, 보조 라우터 지원)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Online"
+msgstr "온라인"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "(bypass router mode · %s)"
+msgstr "(보조 라우터 모드 · %s)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "(%s)"
+msgstr "(%s)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "LAN (forced bypass routing mode)"
+msgstr "LAN (보조 라우터 모드 강제)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Custom interface list (for example wan1,wan2)…"
+msgstr "인터페이스 직접 입력 (예: wan1,wan2)…"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Saving…"
+msgstr "저장 중…"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Save failed"
+msgstr "저장 실패"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Saved and applied; collecting uplink data again…"
+msgstr "적용했습니다. 업링크 데이터를 다시 수집하는 중…"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Saved and applied"
+msgstr "저장하고 적용했습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Save failed: %s"
+msgstr "저장 실패: %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/view/maofan/overview.js
+msgid "Reboot router"
+msgstr "공유기 재부팅"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Reboot failed: %s"
+msgstr "재부팅 실패: %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Network test in progress"
+msgstr "네트워크 확인 중"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Uptime —"
+msgstr "가동 시간 —"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Download speed"
+msgstr "다운로드 속도"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "WAN actual receive rate"
+msgstr "WAN 실제 수신 속도"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Upload speed"
+msgstr "업로드 속도"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "WAN actual transmit rate"
+msgstr "WAN 실제 송신 속도"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Connected devices"
+msgstr "연결된 기기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "View connections ›"
+msgstr "연결 보기 ›"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Physical interface"
+msgstr "포트"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Real-time traffic"
+msgstr "실시간 트래픽"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "15 minutes"
+msgstr "15분"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "7 days"
+msgstr "7일"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Default gateway"
+msgstr "기본 게이트웨이"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Gateway latency"
+msgstr "게이트웨이 지연"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "DNS server"
+msgstr "DNS 서버"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Internet access"
+msgstr "인터넷"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Online 0"
+msgstr "온라인 0"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Offline 0"
+msgstr "오프라인 0"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "By real-time rate"
+msgstr "실시간 속도순"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Active first · prevents flicker while idle"
+msgstr "사용 중인 기기 우선 · 유휴 상태에서 순서 고정"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "By total traffic"
+msgstr "총 트래픽순"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Sort by total traffic for today / this month in descending order"
+msgstr "오늘/이번 달 총 트래픽이 많은 순"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "By name"
+msgstr "이름순"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "By device name"
+msgstr "기기 이름순"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Alphabetical order"
+msgstr "가나다순"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Switch client sorting method"
+msgstr "기기 정렬 방식 바꾸기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Clear filter ×"
+msgstr "필터 해제 ×"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgctxt "maofan"
+msgid "Device"
+msgstr "기기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Access type"
+msgstr "접속 방식"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Last seen"
+msgstr "마지막 접속"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Today's traffic"
+msgstr "오늘 트래픽"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "No devices found yet"
+msgstr "아직 발견된 기기가 없습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Neither nlbwmon nor kernel conntrack accounting was detected, so per-device traffic statistics are unavailable."
+msgstr "nlbwmon이나 커널 conntrack 집계를 찾지 못해 기기별 트래픽 통계를 쓸 수 없습니다."
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Do not show again in this session"
+msgstr "이번 세션 동안 다시 표시하지 않기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Close notice"
+msgstr "알림 닫기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Memory"
+msgstr "메모리"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Storage"
+msgstr "스토리지"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Temperature"
+msgstr "온도"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Router status"
+msgstr "공유기 상태"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Manage ›"
+msgstr "관리 ›"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Wireless network"
+msgstr "무선 네트워크"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Network interfaces"
+msgstr "네트워크 인터페이스"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Firewall"
+msgstr "방화벽"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "System log"
+msgstr "시스템 로그"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Software packages"
+msgstr "소프트웨어 패키지"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Common actions"
+msgstr "바로가기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Total today: %s"
+msgstr "오늘 합계: %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "7-day total: %s"
+msgstr "7일 합계: %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Last access"
+msgstr "마지막 접속"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%s · signal %s dBm"
+msgstr "%s · 신호 %s dBm"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Collapse list"
+msgstr "목록 접기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Show all %d offline clients"
+msgstr "오프라인 기기 %d대 모두 보기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Show all %d online clients"
+msgstr "온라인 기기 %d대 모두 보기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Full duplex"
+msgstr "전이중"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Half-duplex"
+msgstr "반이중"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Connected · %s"
+msgstr "연결됨 · %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "USB device"
+msgstr "USB 장치"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "No device inserted"
+msgstr "연결된 장치 없음"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%s (%s) · %s"
+msgstr "%s (%s) · %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Connected %d / %d"
+msgstr "연결됨 %d / %d"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Channel %s"
+msgstr "채널 %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Click to clear the filter and show all online devices"
+msgstr "필터를 해제하고 온라인 기기를 모두 표시"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Click to view devices connected to %s (%s)"
+msgstr "%s (%s)에 연결된 기기 보기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "0 devices"
+msgstr "기기 0대"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Dual WAN normal"
+msgstr "듀얼 WAN 정상"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Multi-WAN normal (%d/%d)"
+msgstr "다중 WAN 정상 (%d/%d)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "WAN partially online (%d/%d · %s offline)"
+msgstr "일부 WAN만 온라인 (%d/%d · %s 오프라인)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Neither WAN is connected"
+msgstr "연결된 WAN 없음"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Uptime %s"
+msgstr "가동 시간 %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%s offline"
+msgstr "%s 오프라인"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Aggregated multi-WAN receive rate"
+msgstr "다중 WAN 합산 수신 속도"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Aggregated multi-WAN transmit rate"
+msgstr "다중 WAN 합산 송신 속도"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Wi-Fi %d · Wired %d"
+msgstr "Wi-Fi %d · 유선 %d"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "(online)"
+msgstr "(온라인)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "(offline)"
+msgstr "(오프라인)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Offline"
+msgstr "오프라인"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Bypass routing: access to the upstream network via the LAN port · %s"
+msgstr "보조 라우터: LAN 포트로 상위 네트워크에 접속 · %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Internet access method: %s"
+msgstr "인터넷 접속 방식: %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "ICMP round-trip latency from the router to the default gateway %s"
+msgstr "공유기에서 기본 게이트웨이 %s까지의 ICMP 왕복 지연"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Unavailable"
+msgstr "측정 불가"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Testing"
+msgstr "측정 중"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Gateway is not responding to ICMP (possibly disabled upstream)"
+msgstr "게이트웨이가 ICMP에 응답하지 않습니다 (상위 장비에서 막았을 수 있음)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Waiting for the first gateway latency probe"
+msgstr "첫 게이트웨이 지연 측정을 기다리는 중"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Click to copy the IPv6 address"
+msgstr "클릭하면 IPv6 주소 복사"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Copied ✓"
+msgstr "복사됨 ✓"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Click to copy the IPv6 PD prefix"
+msgstr "클릭하면 IPv6 PD 프리픽스 복사"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Prefix copied ✓"
+msgstr "프리픽스 복사됨 ✓"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "No address obtained"
+msgstr "할당된 주소 없음"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%s traffic"
+msgstr "%s 트래픽"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Online %d"
+msgstr "온라인 %d"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Offline %d"
+msgstr "오프라인 %d"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Showing only devices connected to %s (%s): %d devices"
+msgstr "%s (%s)에 연결된 기기만 표시: %d대"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "No offline client records"
+msgstr "오프라인 기기 기록이 없습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "No online devices on this wireless network"
+msgstr "이 무선 네트워크에 온라인 기기가 없습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "No online clients at the moment"
+msgstr "지금 온라인인 기기가 없습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "SFE fast forwarding"
+msgstr "SFE 고속 포워딩"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Hardware flow offloading"
+msgstr "하드웨어 플로 오프로딩"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%s is enabled; some accelerated traffic may bypass kernel accounting, causing real-time rates or per-device traffic to be underestimated or overestimated."
+msgstr "%s이(가) 켜져 있습니다. 가속된 트래픽 일부가 커널 집계에서 빠져 실시간 속도나 기기별 트래픽이 실제와 다르게 표시될 수 있습니다."
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Used %s · available %s · total %s"
+msgstr "사용 %s · 사용 가능 %s · 전체 %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "(Insufficient space)"
+msgstr "(공간 부족)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Remaining %s"
+msgstr "남음 %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Used %s · remaining %s · total %s"
+msgstr "사용 %s · 남음 %s · 전체 %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "CPU cores"
+msgstr "CPU 코어"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "CPU sensor temperature (healthy range < 62°C)"
+msgstr "CPU 센서 온도 (정상 범위 < 62°C)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Wi-Fi radio"
+msgstr "Wi-Fi 칩"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%s · Wireless RF chip temperature"
+msgstr "%s · 무선 칩 온도"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Wireless RF chip temperature"
+msgstr "무선 칩 온도"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "This device does not report temperature"
+msgstr "온도 센서 없음"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Enabled"
+msgstr "활성화"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Disabled"
+msgstr "비활성화"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Not tested"
+msgstr "확인 안 됨"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%s acceleration"
+msgstr "%s 가속"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%s default"
+msgstr "%s 기본값"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Traffic acceleration"
+msgstr "트래픽 가속"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%s enabled (best performance)"
+msgstr "%s 켜짐 (최고 성능)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Currently using %s (software acceleration; hardware acceleration disabled)"
+msgstr "%s 사용 중 (소프트웨어 가속, 하드웨어 가속은 꺼짐)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Hardware acceleration, SFE, and software flow offloading are disabled"
+msgstr "하드웨어 가속, SFE, 소프트웨어 플로 오프로딩이 모두 꺼져 있습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Congestion control"
+msgstr "혼잡 제어"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%s TCP congestion control enabled"
+msgstr "%s TCP 혼잡 제어 켜짐"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Currently using the kernel default algorithm %s; BBR is disabled"
+msgstr "커널 기본 알고리즘 %s 사용 중, BBR 꺼짐"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "No TCP congestion control algorithm detected"
+msgstr "TCP 혼잡 제어 알고리즘을 찾지 못했습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Data interface unavailable"
+msgstr "데이터 인터페이스를 사용할 수 없습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Data update failed: %s"
+msgstr "데이터 갱신 실패: %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "Loading router data…"
+msgstr "공유기 데이터를 불러오는 중…"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%d core"
+msgid_plural "%d cores"
+msgstr[0] "%d코어"
+msgstr[1] "%d코어"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js
+msgid "%d device ›"
+msgid_plural "%d devices ›"
+msgstr[0] "기기 %d대 ›"
+msgstr[1] "기기 %d대 ›"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Auto"
+msgstr "자동"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Phone"
+msgstr "휴대폰"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Laptop"
+msgstr "노트북"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Desktop"
+msgstr "데스크톱"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Tablet"
+msgstr "태블릿"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "TV"
+msgstr "TV"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Router/AP"
+msgstr "라우터/AP"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Speaker"
+msgstr "스피커"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Game console"
+msgstr "게임기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Camera"
+msgstr "카메라"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Printer"
+msgstr "프린터"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Air conditioner appliance"
+msgstr "에어컨"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Container/VM"
+msgstr "컨테이너/VM"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Smart home"
+msgstr "스마트홈"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d minutes"
+msgstr "%d분"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Established"
+msgstr "연결됨"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgctxt "maofan"
+msgid "Active"
+msgstr "활성"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Closing"
+msgstr "종료 중"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Connecting"
+msgstr "연결 중"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Unknown"
+msgstr "알 수 없음"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Excellent"
+msgstr "매우 좋음"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Good"
+msgstr "좋음"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Fair"
+msgstr "보통"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgctxt "maofan"
+msgid "Weak"
+msgstr "약함"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Recent device traffic trend"
+msgstr "최근 기기 트래픽 추이"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Collecting trend data…"
+msgstr "추이 데이터 수집 중…"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Bar chart of daily upstream and downstream traffic over the last 7 days"
+msgstr "최근 7일간 날짜별 업로드·다운로드 막대그래프"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Total"
+msgstr "합계"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Daily statistics for the last 7 days are enabled and accumulate automatically with traffic"
+msgstr "최근 7일 통계를 켰습니다. 트래픽이 생기면 자동으로 쌓입니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Real-time connection monitoring"
+msgstr "실시간 연결"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "— total"
+msgstr "총 —"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Graph"
+msgstr "그래프"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Connection list"
+msgstr "연결 목록"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Refresh"
+msgstr "새로 고침"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "TCP connection"
+msgstr "TCP 연결"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "UDP connection"
+msgstr "UDP 연결"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Other protocols"
+msgstr "기타 프로토콜"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Connection pool usage"
+msgstr "연결 테이블 사용률"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Filter connections by device"
+msgstr "기기별로 연결 필터링"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "All devices"
+msgstr "모든 기기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "All"
+msgstr "전체"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Connection status"
+msgstr "연결 상태"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Destination grouping"
+msgstr "목적지 묶기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Destination IP"
+msgstr "목적지 IP"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "IP:port"
+msgstr "IP:포트"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "/24 subnet"
+msgstr "/24 서브넷"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Line width"
+msgstr "선 굵기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "By connection count"
+msgstr "연결 수 기준"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Statistics scope"
+msgstr "집계 범위"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "External only"
+msgstr "외부만"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Include intranet"
+msgstr "내부망 포함"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Reorder nodes"
+msgstr "노드 순서 바꾸기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Restore defaults"
+msgstr "기본값 복원"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Filter"
+msgstr "필터"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Click to clear the current device filter and show all devices again"
+msgstr "기기 필터를 해제하고 모든 기기 표시"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Search device name, IP, or port…"
+msgstr "기기 이름, IP, 포트 검색…"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Protocol"
+msgstr "프로토콜"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Source device"
+msgstr "출발 기기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Destination address"
+msgstr "목적지 주소"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Status"
+msgstr "상태"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Timeout"
+msgstr "만료"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Traffic"
+msgstr "트래픽"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Loading real-time connections…"
+msgstr "실시간 연결을 불러오는 중…"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Resume refresh"
+msgstr "자동 갱신 재개"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Pause refresh"
+msgstr "자동 갱신 일시 정지"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Acceleration ×%d"
+msgstr "가속 ×%d"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Connecting ×%d"
+msgstr "연결 중 ×%d"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "There are no connection relationships to display under the current filter conditions"
+msgstr "현재 필터 조건에 맞는 연결 관계가 없습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Protocols, filters, or search terms can be adjusted"
+msgstr "프로토콜, 필터, 검색어를 바꿔 보세요"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Switch to \"include intranet\""
+msgstr "\"내부망 포함\"으로 전환"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Device-to-server connection graph"
+msgstr "기기-서버 연결 그래프"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "LAN devices · %d"
+msgstr "LAN 기기 · %d"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Destination servers · %d"
+msgstr "목적지 서버 · %d"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "View details"
+msgstr "자세히 보기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Unhighlight"
+msgstr "강조 해제"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Click the node again to view details"
+msgstr "노드를 다시 클릭하면 자세히 볼 수 있습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d connections (TCP %d / UDP %d)"
+msgstr "연결 %d개 (TCP %d / UDP %d)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Total %s"
+msgstr "합계 %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Silence for now"
+msgstr "대기 중"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Line width=rate"
+msgstr "선 굵기=속도"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Line width=traffic"
+msgstr "선 굵기=트래픽"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Line width=connections"
+msgstr "선 굵기=연결 수"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d devices → %d destinations · %d collapsed"
+msgstr "기기 %d대 → 목적지 %d곳 · %d곳 접힘"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d devices → %d destinations"
+msgstr "기기 %d대 → 목적지 %d곳"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%s · intranet included"
+msgstr "%s · 내부망 포함"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%s · Click to highlight / click again to view details"
+msgstr "%s · 클릭하면 강조 / 다시 클릭하면 자세히 보기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Auto-refresh paused"
+msgstr "자동 갱신 일시 정지됨"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Auto-refresh every %d seconds"
+msgstr "%d초마다 자동 갱신"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%s · collecting first-round speed..."
+msgstr "%s · 첫 속도 측정 중..."
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%s · kernel byte statistics are not enabled; displayed by number of connections"
+msgstr "%s · 커널 바이트 집계가 꺼져 있어 연결 수로 표시합니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Matched %d connections; displaying %d entries"
+msgstr "일치하는 연결 %d개 중 %d개 표시"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Total %s entries"
+msgstr "총 %s개"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Established %d · closing %d"
+msgstr "연결됨 %d · 종료 중 %d"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Active sessions %d"
+msgstr "활성 세션 %d"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "ICMP / other"
+msgstr "ICMP / 기타"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "View only: %s"
+msgstr "%s만 보기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "There are no active connections under the current filter criteria"
+msgstr "현재 필터 조건에 맞는 활성 연결이 없습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Remote %s"
+msgstr "원격 %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%s devices"
+msgstr "기기 %s대"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "View all %s active devices (total %s connections)"
+msgstr "활성 기기 %s대 모두 보기 (연결 총 %s개)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Failed to read connections: %s"
+msgstr "연결을 읽지 못했습니다: %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Device details"
+msgstr "기기 상세"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Edit name, access type, and icon"
+msgstr "이름, 접속 방식, 아이콘 편집"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Active online"
+msgstr "온라인"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Copied"
+msgstr "복사됨"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Enter a custom name (leave empty to restore default)"
+msgstr "이름을 입력하세요 (비우면 기본값)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Auto detect (default)"
+msgstr "자동 감지 (기본값)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Wi-Fi (wireless AP/Mesh)"
+msgstr "Wi-Fi (무선 AP/메시)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Save"
+msgstr "저장"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgctxt "maofan"
+msgid "Device name"
+msgstr "기기 이름"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Device icon"
+msgstr "기기 아이콘"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "↓ Current download"
+msgstr "↓ 현재 다운로드"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "↑ Current upload"
+msgstr "↑ 현재 업로드"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Downloads this month"
+msgstr "이번 달 다운로드"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Uploads this month"
+msgstr "이번 달 업로드"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Total this month"
+msgstr "이번 달 합계"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Real-time trends"
+msgstr "실시간 추이"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Traffic and statistics"
+msgstr "트래픽 및 통계"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Connection quality"
+msgstr "연결 품질"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "IPv6 address"
+msgstr "IPv6 주소"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Allocation method"
+msgstr "할당 방식"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Original hostname"
+msgstr "원래 호스트 이름"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Network information"
+msgstr "네트워크 정보"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Dynamic allocation"
+msgstr "자동 할당"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "DHCP settings ›"
+msgstr "DHCP 설정 ›"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Static IP assignment"
+msgstr "고정 IP 할당"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Loading static IP configuration…"
+msgstr "고정 IP 설정을 불러오는 중…"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "For example, 192.168.1.100"
+msgstr "예: 192.168.1.100"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Optional; letters, digits and hyphens only"
+msgstr "선택 사항, 영문자·숫자·하이픈만 가능"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Device Gateway"
+msgstr "Device Gateway"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Follow default"
+msgstr "기본값 따르기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Ali DNS (223.5.5.5 / 223.6.6.6)"
+msgstr "Ali DNS (223.5.5.5 / 223.6.6.6)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Tencent DNS (119.29.29.29)"
+msgstr "Tencent DNS (119.29.29.29)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Custom DNS"
+msgstr "사용자 지정 DNS"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Multiple addresses are separated by spaces or commas, such as 223.5.5.5, 119.29.29.29"
+msgstr "주소가 여러 개면 공백이나 쉼표로 구분하세요 (예: 223.5.5.5, 119.29.29.29)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "DNS server address"
+msgstr "DNS 서버 주소"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Static IPv4 address"
+msgstr "고정 IPv4 주소"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Hostname (optional)"
+msgstr "호스트 이름 (선택)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Unbind static binding"
+msgstr "고정 할당 해제"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Collapse"
+msgstr "접기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "View connections for this device"
+msgstr "이 기기의 연결 보기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Enter a name (leave empty to restore: %s)"
+msgstr "이름을 입력하세요 (비우면 %s(으)로 복원)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Bound"
+msgstr "고정됨"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Device Gateway ›"
+msgstr "Device Gateway ›"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "For example %s"
+msgstr "예: %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Follow main router (not specified)"
+msgstr "주 라우터 따르기 (지정 안 함)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "The saved hostname contains invalid Chinese or special characters, which may break dnsmasq; use letters, digits or hyphens, or clear it and save again."
+msgstr "저장된 호스트 이름에 쓸 수 없는 문자가 있어 dnsmasq가 오작동할 수 있습니다. 영문자, 숫자, 하이픈만 쓰거나 비운 뒤 다시 저장하세요."
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "The Device Gateway plugin is globally disabled. Enable it on the Device Gateway page before saving."
+msgstr "Device Gateway 플러그인이 전체적으로 꺼져 있습니다. Device Gateway 페이지에서 켠 뒤 저장하세요."
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Failed to read static IP configuration"
+msgstr "고정 IP 설정을 읽지 못했습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Read failed: %s"
+msgstr "읽기 실패: %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Enter a valid IPv4 address, for example 192.168.1.100"
+msgstr "올바른 IPv4 주소를 입력하세요 (예: 192.168.1.100)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Applying…"
+msgstr "적용 중…"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Unbinding…"
+msgstr "해제 중…"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Static binding removed"
+msgstr "고정 할당을 해제했습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Static IP configuration applied"
+msgstr "고정 IP를 적용했습니다"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Unbind failed: %s"
+msgstr "해제 실패: %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "7-day downloads"
+msgstr "7일 다운로드"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "7-day upload"
+msgstr "7일 업로드"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "7-day total"
+msgstr "7일 합계"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%s download"
+msgstr "%s 다운로드"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%s upload"
+msgstr "%s 업로드"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%s total"
+msgstr "%s 합계"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "● Offline"
+msgstr "● 오프라인"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "● Active and online"
+msgstr "● 온라인"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "● Sleep/standby"
+msgstr "● 절전/대기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Offline device"
+msgstr "오프라인 기기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Last seen: %s"
+msgstr "마지막 접속: %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Connected for %s"
+msgstr "연결된 시간 %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Wi-Fi · 5 GHz"
+msgstr "Wi-Fi · 5 GHz"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Wi-Fi · 2.4 GHz"
+msgstr "Wi-Fi · 2.4 GHz"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Wi-Fi access"
+msgstr "Wi-Fi 접속"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Wired access"
+msgstr "유선 접속"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "DHCP remaining %s"
+msgstr "DHCP 남은 시간 %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Static binding configured"
+msgstr "고정 할당 설정됨"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "No DHCP lease"
+msgstr "DHCP 임대 없음"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Offline status"
+msgstr "오프라인 상태"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Last access: %s"
+msgstr "마지막 접속: %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "DHCP status"
+msgstr "DHCP 상태"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Static binding"
+msgstr "고정 할당"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Lease active"
+msgstr "임대 활성"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "No active lease"
+msgstr "활성 임대 없음"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Wireless connection quality"
+msgstr "무선 연결 품질"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Signal strength"
+msgstr "신호 세기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Background noise %s dBm"
+msgstr "배경 잡음 %s dBm"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Wireless signal strength"
+msgstr "무선 신호 세기"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Wireless specifications"
+msgstr "무선 규격"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "↑ %d Mbps · negotiated physical rate"
+msgstr "↑ %d Mbps · 협상된 물리 속도"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Negotiated physical rate"
+msgstr "협상된 물리 속도"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Active connections"
+msgstr "활성 연결"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "View details ›"
+msgstr "자세히 보기 ›"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Manual"
+msgstr "수동"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Interface %s"
+msgstr "인터페이스 %s"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "DHCP static binding"
+msgstr "DHCP 고정 할당"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "DHCP dynamic allocation"
+msgstr "DHCP 자동 할당"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Static address / unknown"
+msgstr "고정 주소 / 알 수 없음"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "View connections for this device (%d)"
+msgstr "이 기기의 연결 보기 (%d)"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d connection"
+msgid_plural "%d connections"
+msgstr[0] "연결 %d개"
+msgstr[1] "연결 %d개"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d destination"
+msgid_plural "%d destinations"
+msgstr[0] "목적지 %d곳"
+msgstr[1] "목적지 %d곳"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d device"
+msgid_plural "%d devices"
+msgstr[0] "기기 %d대"
+msgstr[1] "기기 %d대"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "%d entry"
+msgid_plural "%d entries"
+msgstr[0] "%d개"
+msgstr[1] "%d개"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Matched %d connection"
+msgid_plural "Matched %d connections"
+msgstr[0] "일치하는 연결 %d개"
+msgstr[1] "일치하는 연결 %d개"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/maofan/overlays.js
+msgid "Showing %d matching connection"
+msgid_plural "Showing %d matching connections"
+msgstr[0] "일치하는 연결 %d개 표시"
+msgstr[1] "일치하는 연결 %d개 표시"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/view/maofan/overview.js
+msgid "The network will be temporarily disconnected during reboot. Continue?"
+msgstr "재부팅하는 동안 네트워크가 잠시 끊깁니다. 계속할까요?"
+
+#: packages/luci-app-maofan/htdocs/luci-static/resources/view/maofan/overview.js
+msgid "Confirm reboot"
+msgstr "재부팅"
+
+#: packages/luci-app-maofan/root/usr/share/luci/menu.d/zzz-luci-app-maofan.json
+msgid "Home"
+msgstr "홈"

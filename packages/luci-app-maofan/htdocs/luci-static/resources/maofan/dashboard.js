@@ -211,7 +211,7 @@ function formatPortSpeed(speed, up) {
 	if (!up)
 		return _('Disconnected');
 	if (speed == null || speed <= 0)
-		return _('Connected');
+		return _('Connected', 'maofan');
 	if (speed >= 10000)
 		return (speed / 1000).toFixed(0) + 'G';
 	if (speed >= 1000)
@@ -1476,7 +1476,7 @@ function mount(root, api) {
 			portsActivePill
 		]);
 		var portsLegend = add(el('span', 'mf-ports-legend'), [
-			add(el('span', 'mf-legend-item'), [el('i', 'mf-dot is-up'), document.createTextNode(_('Connected'))]),
+			add(el('span', 'mf-legend-item'), [el('i', 'mf-dot is-up'), document.createTextNode(_('Connected', 'maofan'))]),
 			add(el('span', 'mf-legend-item'), [el('i', 'mf-dot is-down'), document.createTextNode(_('Disconnected'))])
 		]);
 		var portsCardHead = add(el('div', 'mf-card-head mf-ports-card-head'), [portsHeadLeft, portsLegend]);
@@ -1656,7 +1656,7 @@ function mount(root, api) {
 		wifiFilterBar.style.display = 'none';
 		var devHeaderLeft = add(el('div', 'mf-card-title-left'), [
 			icon('devices', 'mf-card-ico'),
-			el('h3', '', _('Device')),
+			el('h3', '', _('Device', 'maofan')),
 			add(el('div', 'mf-seg mf-seg-xs mf-client-tabs'), [tabOnlineBtn, tabOfflineBtn])
 		]);
 		var devHead = add(el('div', 'mf-card-head'), [devHeaderLeft, devHeadRight]);
@@ -1670,7 +1670,7 @@ function mount(root, api) {
 		var colLastSeenTh = el('th', '', _('Last seen'));
 		colLastSeenTh.style.display = 'none';
 		var totalColTh = el('th', 'is-right', _('Today\'s traffic'));
-		add(headRow, [el('th', '', _('Device')), colAccessTh, colDownTh, colUpTh, colLastSeenTh, totalColTh]);
+		add(headRow, [el('th', '', _('Device', 'maofan')), colAccessTh, colDownTh, colUpTh, colLastSeenTh, totalColTh]);
 		table.appendChild(add(el('thead'), [headRow]));
 		var tableBody = el('tbody');
 		table.appendChild(tableBody);
@@ -2112,12 +2112,12 @@ function mount(root, api) {
 		var label = p.label || p.name;
 		var duplexText = p.duplex === 'full' ? _('Full duplex') : (p.duplex === 'half' ? _('Half-duplex') : '');
 		var speedText = isUsb
-			? (up ? (p.usb_gen || _('Connected')) : _('Disconnected'))
+			? (up ? (p.usb_gen || _('Connected', 'maofan')) : _('Disconnected'))
 			: (!(p.speed > 0) && p.speed_text ? (up ? p.speed_text : _('Disconnected')) : formatPortSpeed(p.speed, up));
 		if (isUsb) {
 			item.title = label + ' · ' + (up ? _('Connected · %s').format(core.backendText(p.product) || _('USB device')) : _('No device inserted'));
 		} else {
-			item.title = _('%s (%s) · %s').format(label, p.name, up ? _('Connected') : _('Disconnected')) +
+			item.title = _('%s (%s) · %s').format(label, p.name, up ? _('Connected', 'maofan') : _('Disconnected')) +
 				(p.speed > 0 ? (' · ' + p.speed + ' Mbps') : (p.speed_text ? (' · ' + p.speed_text) : '')) +
 				(duplexText ? (' · ' + duplexText) : '');
 		}

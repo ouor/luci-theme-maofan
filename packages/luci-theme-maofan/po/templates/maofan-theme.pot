@@ -1,0 +1,151 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: packages/luci-theme-maofan/htdocs/luci-static/maofan/theme.js
+msgid "%s (follows system)"
+msgstr ""
+
+#: packages/luci-theme-maofan/htdocs/luci-static/maofan/theme.js
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Dark mode"
+msgstr ""
+
+#: packages/luci-theme-maofan/htdocs/luci-static/maofan/theme.js
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Light mode"
+msgstr ""
+
+#: packages/luci-theme-maofan/htdocs/luci-static/maofan/theme.js
+msgid "%s (manual; select %s to follow the system)"
+msgstr ""
+
+#: packages/luci-theme-maofan/htdocs/luci-static/maofan/theme.js
+msgid "dark"
+msgstr ""
+
+#: packages/luci-theme-maofan/htdocs/luci-static/maofan/theme.js
+msgid "light"
+msgstr ""
+
+#: packages/luci-theme-maofan/htdocs/luci-static/maofan/theme.js
+msgid "Expand sidebar"
+msgstr ""
+
+#: packages/luci-theme-maofan/htdocs/luci-static/maofan/theme.js
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "Collapse sidebar"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/footer.ut
+msgid "View the MaoFan theme GitHub project page"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/footer.ut
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "MaoFan theme"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/footer.ut
+msgid "Lua compatibility mode active"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "Menu"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Light and dark mode switch"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "Theme and dashboard settings"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "No password set!"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "There is no password set on this router. Please configure a root password to protect the web interface."
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "Go to password configuration..."
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "System running in recovery (initramfs) mode."
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "No changes to settings will be stored and are lost after rebooting. This mode should only be used to install a firmware upgrade"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "Go to firmware upgrade..."
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "JavaScript required!"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "You must enable JavaScript in your browser or LuCI will not work properly."
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Hide password"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Show password"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Click for another wallpaper"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Try another wallpaper"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Log in"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Router management login"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Invalid username and/or password! Please try again."
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Username"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Password"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Enter the administration password"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Show or hide password"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Switch to a random wallpaper"
+msgstr ""
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Another one"
+msgstr ""

@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-theme-maofan\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n == 1 ? 0 : 1;\n"
+
+#: packages/luci-theme-maofan/htdocs/luci-static/maofan/theme.js
+msgid "%s (follows system)"
+msgstr "%s (시스템 설정 따름)"
+
+#: packages/luci-theme-maofan/htdocs/luci-static/maofan/theme.js
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Dark mode"
+msgstr "다크 모드"
+
+#: packages/luci-theme-maofan/htdocs/luci-static/maofan/theme.js
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Light mode"
+msgstr "라이트 모드"
+
+#: packages/luci-theme-maofan/htdocs/luci-static/maofan/theme.js
+msgid "%s (manual; select %s to follow the system)"
+msgstr "%s (수동, 시스템 설정을 따르려면 %s 선택)"
+
+#: packages/luci-theme-maofan/htdocs/luci-static/maofan/theme.js
+msgid "dark"
+msgstr "다크"
+
+#: packages/luci-theme-maofan/htdocs/luci-static/maofan/theme.js
+msgid "light"
+msgstr "라이트"
+
+#: packages/luci-theme-maofan/htdocs/luci-static/maofan/theme.js
+msgid "Expand sidebar"
+msgstr "사이드바 펼치기"
+
+#: packages/luci-theme-maofan/htdocs/luci-static/maofan/theme.js
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "Collapse sidebar"
+msgstr "사이드바 접기"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/footer.ut
+msgid "View the MaoFan theme GitHub project page"
+msgstr "MaoFan 테마 GitHub 페이지 보기"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/footer.ut
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "MaoFan theme"
+msgstr "MaoFan 테마"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/footer.ut
+msgid "Lua compatibility mode active"
+msgstr "Lua 호환성 모드 활성"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "Menu"
+msgstr "메뉴"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Light and dark mode switch"
+msgstr "라이트/다크 모드 전환"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "Theme and dashboard settings"
+msgstr "테마·대시보드 설정"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "No password set!"
+msgstr "비밀번호 미설정!"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "There is no password set on this router. Please configure a root password to protect the web interface."
+msgstr "이 라우터에 비밀번호가 설정되어 있지 않습니다. 루트 비밀번호를 설정하여 웹 인터페이스를 보호하세요."
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "Go to password configuration..."
+msgstr "비밀번호 설정으로 이동..."
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "System running in recovery (initramfs) mode."
+msgstr "시스템이 복구 (initramfs) 모드로 실행 중입니다."
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "No changes to settings will be stored and are lost after rebooting. This mode should only be used to install a firmware upgrade"
+msgstr "변경한 설정은 저장되지 않으며 재부팅 후 모두 유실됩니다. 이 모드는 펌웨어 업그레이드를 설치할 때만 사용해야 합니다"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "Go to firmware upgrade..."
+msgstr "펌웨어 업그레이드로 이동..."
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "JavaScript required!"
+msgstr "JavaScript 필요!"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/header.ut
+msgid "You must enable JavaScript in your browser or LuCI will not work properly."
+msgstr "브라우저 설정에서 자바스크립트를 활성화해야 LuCI가 정상적으로 작동합니다."
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Hide password"
+msgstr "비밀번호 숨기기"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Show password"
+msgstr "비밀번호 표시"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Click for another wallpaper"
+msgstr "클릭하면 다른 배경"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Try another wallpaper"
+msgstr "다른 배경 보기"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Log in"
+msgstr "로그인"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Router management login"
+msgstr "공유기 관리 로그인"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Invalid username and/or password! Please try again."
+msgstr "사용자 이름 또는 비밀번호가 잘못되었습니다! 다시 시도하세요."
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Username"
+msgstr "사용자 이름"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Password"
+msgstr "비밀번호"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Enter the administration password"
+msgstr "관리자 비밀번호 입력"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Show or hide password"
+msgstr "비밀번호 표시/숨기기"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Switch to a random wallpaper"
+msgstr "배경 무작위 변경"
+
+#: packages/luci-theme-maofan/ucode/template/themes/maofan/sysauth.ut
+msgid "Another one"
+msgstr "다른 배경"
