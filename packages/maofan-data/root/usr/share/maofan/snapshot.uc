@@ -3,7 +3,6 @@ import * as fs from 'fs';
 import { connect } from 'ubus';
 import { cursor } from 'uci';
 import { discover_wans, strip_vlan, read_wan_device_counters } from './wan.uc';
-import { collect_pon_status } from './pon.uc';
 import { query_wireless } from './wifi.uc';
 import { canon_ip } from './iputil.uc';
 
@@ -547,16 +546,14 @@ if (!length(wifi_temps) && length(radios)) {
 }
 let wifi_temp = length(wifi_temps) ? max(...map(wifi_temps, x => x.temp)) : null;
 
-// Network acceleration, TCP congestion control, and FullCone NAT status
+// Network acceleration and TCP congestion control status
 function collect_features() {
-	let fw_sw = false, fw_hw = false, fw_fc = false;
+	let fw_sw = false, fw_hw = false;
 	cfg.foreach('firewall', 'defaults', (s) => {
 		if (s.flow_offloading == '1') fw_sw = true;
 		if (s.flow_offloading_hw == '1') fw_hw = true;
-		if (s.fullcone == '1' || s.fullcone == '2') fw_fc = true;
 	});
 	let ta_has_fp = false, ta_fp = '', ta_fo_hw = false, ta_mh_eth = true;
-	let ta_has_fc = false, ta_fc = false;
 	cfg.foreach('turboacc', 'turboacc', (s) => {
 		if (s.fastpath != null && length(trim('' + s.fastpath))) {
 			ta_has_fp = true;
@@ -566,11 +563,6 @@ function collect_features() {
 			ta_fo_hw = true;
 		if (s.fastpath_mh_eth_hnat == '0')
 			ta_mh_eth = false;
-		if (s.fullcone != null && length(trim('' + s.fullcone))) {
-			ta_has_fc = true;
-			let fc_val = trim('' + s.fullcone);
-			ta_fc = (fc_val == '1' || fc_val == '2');
-		}
 	});
 	let hnat_hook = lc(trim(fs.readfile('/sys/kernel/debug/hnat/hook_toggle') ?? ''));
 	let mtkhnat_cfg = lc(trim('' + (cfg.get('mtkhnat', 'global', 'enable') ?? cfg.get('mtkhnat', 'global', 'enabled') ?? '')));
@@ -612,29 +604,7 @@ function collect_features() {
 		label: cca ? (uc(cca) + (index(cca, 'bbr') == 0 ? ' congestion control' : ' algorithm')) : null
 	};
 
-	// Detect QiuSimons/FlowCone eBPF FullCone NAT (#57)
-	let flowcone_cfg_on = false;
-	cfg.foreach('flowcone', 'flowcone', (s) => {
-		if (s.enable_v4 == '1' || s.enable_v6 == '1' || s.enabled == '1')
-			flowcone_cfg_on = true;
-	});
-	let flowcone_on = flowcone_cfg_on && (fs.access('/var/run/flowcone.dev') || fs.access('/tmp/run/flowcone.dev'));
-
-	// Detect standalone fullconenat package (e.g. GL.iNet /etc/config/fullconenat)
-	let gl_fc = false;
-	cfg.foreach('fullconenat', null, (s) => {
-		if (s.enable == '1' || s.enabled == '1')
-			gl_fc = true;
-	});
-
-	// When TurboACC explicitly configures fullcone, follow it instead of stale firewall.@defaults[0].fullcone
-	let fullcone = {
-		enabled: flowcone_on || gl_fc || (ta_has_fc ? ta_fc : fw_fc),
-		label: flowcone_on ? 'FlowCone' : 'FullCone NAT',
-		provider: flowcone_on ? 'flowcone' : null
-	};
-
-	return { offload, congestion, fullcone };
+	return { offload, congestion };
 }
 let features = collect_features();
 
@@ -916,23 +886,13 @@ function is_physical_wired_dev(name, switch_cpu_devs) {
 	return true;
 }
 
-function collect_ports(wans, lan_status, uplink_role, pon_status) {
+function collect_ports(wans, lan_status, uplink_role) {
 	let ports = [];
 	let seen = {};
 	let wan_phys_devs = {};
 	let board_cfg = parse(fs.readfile('/etc/board.json'));
 
-	let make_wan_port = (wan_dev, label) => {
-		let is_pon = !!match(lc(wan_dev), /^pon[0-9]*$/);
-		let p = read_netdev_port(wan_dev, is_pon && label == 'WAN' ? 'PON' : label, 'wan', is_pon ? 'sfp' : 'rj45');
-		if (is_pon && pon_status && pon_status.device == wan_dev) {
-			if (pon_status.mode_label)
-				p.speed_text = pon_status.mode_label;
-			if (pon_status.rx_power != null)
-				p.pon_rx = pon_status.rx_power;
-		}
-		return p;
-	};
+	let make_wan_port = (wan_dev, label) => read_netdev_port(wan_dev, label, 'wan', 'rj45');
 
 	// Identify switch CPU devices (e.g. eth2) and SFP port masks from board.json
 	let switch_cpu_devs = {};
@@ -1028,13 +988,6 @@ function collect_ports(wans, lan_status, uplink_role, pon_status) {
 			}
 		}
 	}
-	// Ensure physical PON optical port is shown first even in pure bridge mode
-	if (pon_status?.device && !seen[pon_status.device] && fs.access('/sys/class/net/' + pon_status.device + '/carrier')) {
-		unshift(ports, make_wan_port(pon_status.device, 'PON'));
-		seen[pon_status.device] = true;
-		wan_phys_devs[pon_status.device] = true;
-	}
-
 	// 2. DSA / bridge / standalone LAN ports (active br-lan/brif + UCI br-lan + sysfs lan*, board.json fallback)
 	let dsa_lans = [];
 	let add_lan_port = (name) => {
@@ -1176,8 +1129,7 @@ function collect_ports(wans, lan_status, uplink_role, pon_status) {
 	return ports;
 }
 
-let pon_status = collect_pon_status(now, self_pid);
-let ports = collect_ports(wan_info.wans, lan, wan_info.role, pon_status);
+let ports = collect_ports(wan_info.wans, lan, wan_info.role);
 
 function collect_usb_ports() {
 	let has_cellular_wan = false;
@@ -1600,21 +1552,6 @@ sort(offline_list, (a, b) => {
 	return tb - ta;
 });
 
-let stun_host = cfg.get('maofan', 'main', 'stun_host') ?? 'stun6.gou.fan';
-let raw_nat = parse(fs.readfile('/tmp/maofan-nat.json'));
-function match_wan_nat(raw_n, w, shost) {
-	if (!raw_n || type(raw_n) != 'object' || !w)
-		return null;
-	let entry = raw_n.wans?.[w.name];
-	if (!entry && !raw_n.wans)
-		entry = raw_n;
-	if (!entry || type(entry) != 'object')
-		return null;
-	if (entry.wan_ip != w.ip || entry.device != w.device || entry.server != shost)
-		return null;
-	return entry;
-}
-
 // Read RAM ring-buffer cache from maofan-collector (if running & fresh)
 let cache = parse(fs.readfile(HISTORY_PATH));
 let cache_valid = false;
@@ -1719,7 +1656,6 @@ for (let w in wan_info.wans) {
 		? (cache.wan_latencies[w.name].miss ?? 0)
 		: null;
 	let wrate = cache_valid ? (cache.wan_rates?.[w.name] ?? null) : null;
-	let wnat = match_wan_nat(raw_nat, w, stun_host);
 	push(wans_out, {
 		name: w.name,
 		label: w.label,
@@ -1740,8 +1676,7 @@ for (let w in wan_info.wans) {
 		ipv6_addr: w.ipv6_addr,
 		ipv6_prefix: w.ipv6_prefix,
 		counters: wan_counters[w.name] ?? null,
-		rate: wrate,
-		nat: wnat
+		rate: wrate
 	});
 }
 
@@ -1752,16 +1687,6 @@ for (let wo in wans_out) {
 		break;
 	}
 }
-let nat = primary_out?.nat ?? null;
-if (!nat) {
-	for (let wo in wans_out) {
-		if (wo.nat) {
-			nat = wo.nat;
-			break;
-		}
-	}
-}
-
 function clean_board_model(b) {
 	let raw = trim('' + (b?.model ?? ''));
 	// Strip useless x86 DMI placeholder tokens like "Default string", "To be filled by O.E.M."
@@ -1815,10 +1740,8 @@ let response = {
 	temperatures: {
 		cpu: cpu_temp,
 		wifi: wifi_temp,
-		pon: pon_status?.temperature ?? null,
 		wifi_details: wifi_temps
 	},
-	pon: pon_status,
 	features,
 	connections: {
 		count: num('/proc/sys/net/netfilter/nf_conntrack_count'),
@@ -1855,19 +1778,12 @@ let response = {
 	},
 	ports,
 	usb_ports,
-	nat,
-	nat_running: fs.access('/tmp/maofan-nat.lock'),
-	update: {
-		enabled: (cfg.get('maofan', 'main', 'update_check') ?? '1') != '0',
-		url: trim(cfg.get('maofan', 'main', 'update_url') ?? '') || 'https://mao.fan/openwrt/theme/latest.json'
-	},
 	settings: {
 		wan: trim('' + (cfg.get('maofan', 'main', 'wan') ?? 'auto')) || 'auto',
 		nav_layout: lc(trim('' + (cfg.get('maofan', 'main', 'nav_layout') ?? 'side'))) == 'top' ? 'top' : 'side',
 		temp_layout: lc(trim('' + (cfg.get('maofan', 'main', 'temp_layout') ?? 'grid'))) == 'stack' ? 'stack' : 'grid',
 		brand_title: trim('' + (cfg.get('maofan', 'main', 'brand_title') ?? '')),
-		wallpaper_mode: lc(trim('' + (cfg.get('maofan', 'main', 'wallpaper_mode') ?? 'bing'))) || 'bing',
-		update_check: (cfg.get('maofan', 'main', 'update_check') ?? '1') != '0',
+		wallpaper_mode: lc(trim('' + (cfg.get('maofan', 'main', 'wallpaper_mode') ?? 'local'))) == 'gradient' ? 'gradient' : 'local',
 		interfaces: map(
 			filter(wan_info.dump_list ?? [], item => item?.interface && item.interface != 'loopback'),
 			item => ({

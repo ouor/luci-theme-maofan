@@ -78,16 +78,12 @@ raw_brand = replace(raw_brand, /[[:cntrl:]<>]/g, '');
 raw_brand = utf8_truncate(raw_brand, 48);
 
 // Validate wallpaper_mode
-let wp_mode = lc(trim('' + (req.wallpaper_mode ?? 'bing')));
-if (!(wp_mode in ['bing', 'local', 'gradient', 'custom']))
-	wp_mode = 'bing';
-
-// Validate update_check
-let upd_val = (req.update_check === false || req.update_check === 0 || req.update_check === '0') ? '0' : '1';
+let wp_mode = lc(trim('' + (req.wallpaper_mode ?? 'local')));
+if (wp_mode != 'gradient')
+	wp_mode = 'local';
 
 let cfg = cursor();
 let prev_wan = trim('' + (cfg.get('maofan', 'main', 'wan') ?? 'auto'));
-let prev_wp = lc(trim('' + (cfg.get('maofan', 'main', 'wallpaper_mode') ?? 'bing')));
 
 if (!cfg.get('maofan', 'main'))
 	cfg.set('maofan', 'main', 'main');
@@ -97,16 +93,12 @@ cfg.set('maofan', 'main', 'nav_layout', nav_layout);
 cfg.set('maofan', 'main', 'temp_layout', temp_layout);
 cfg.set('maofan', 'main', 'brand_title', raw_brand);
 cfg.set('maofan', 'main', 'wallpaper_mode', wp_mode);
-cfg.set('maofan', 'main', 'update_check', upd_val);
 
 if (!cfg.commit('maofan'))
 	reply({ ok: false, error: 'Failed to save configuration; check for a read-only filesystem or permission problem' });
 
-// If uplink interface changed, reset cached NAT/history and restart collector asynchronously
-let need_restart = (prev_wan != wan_val || prev_wp != wp_mode);
-if (prev_wan != wan_val) {
-	try { fs.unlink('/tmp/maofan-nat.json'); } catch (e) {}
-}
+// If uplink interface changed, restart collector asynchronously
+let need_restart = prev_wan != wan_val;
 if (need_restart) {
 	system('/bin/sh -c \'(/etc/init.d/maofan-collector restart >/dev/null 2>&1) </dev/null >/dev/null 2>&1 &\'');
 }
@@ -119,7 +111,6 @@ reply({
 		nav_layout: nav_layout,
 		temp_layout: temp_layout,
 		brand_title: raw_brand,
-		wallpaper_mode: wp_mode,
-		update_check: upd_val == '1'
+		wallpaper_mode: wp_mode
 	}
 });

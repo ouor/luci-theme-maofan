@@ -19,7 +19,7 @@ DEPS = {
 }
 
 DESCRIPTIONS = {
-	'maofan-data': 'MaoFan OpenWrt telemetry collector, STUN NAT probe and static IP backend',
+	'maofan-data': 'MaoFan OpenWrt telemetry collector and static IP backend',
 	'luci-app-maofan': 'MaoFan OpenWrt modern home network dashboard for LuCI',
 	'luci-theme-maofan': 'MaoFan modern minimalist LuCI theme for OpenWrt 23.05 / 24.10 / 25.12+',
 }
@@ -55,7 +55,6 @@ def is_executable(path):
 	return (
 		'/rpcd/maofan' in path
 		or '/libexec/maofan-run' in path
-		or '/libexec/maofan-upgrade.sh' in path
 		or 'uci-defaults/' in path
 		or 'etc/init.d/' in path
 	)

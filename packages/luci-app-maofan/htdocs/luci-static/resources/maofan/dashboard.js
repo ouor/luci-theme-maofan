@@ -11,7 +11,6 @@ var ICONS = {
 	down: 'M12 5v14M6 13l6 6 6-6',
 	up: 'M12 19V5M6 11l6-6 6 6',
 	link: 'M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L10.7 5.2M14 11a5 5 0 0 0-7.07 0L4.8 13.12a5 5 0 0 0 7.07 7.07l1.4-1.4',
-	nat: 'M12 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM5 16a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM19 16a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM10.5 7.5L6.5 16M13.5 7.5l4 8.5',
 	refresh: 'M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16M16 16h5v5',
 	reboot: 'M12 3v7M6.8 6.2a8 8 0 1 0 10.4 0',
 	chart: 'M4 19V11M9.5 19V6M15 19v-8M20.5 19V4',
@@ -865,11 +864,8 @@ function mount(root, api) {
 	var selectedMac = null;
 	var connModal = null;
 	var deviceDrawer = null;
-	var updateChecked = false;
-	var updateModal = null;
 	var settingsModal = null;
 	var settingsEpoch = 0;
-	var latestUpdateInfo = null;
 
 	var css = document.createElement('link');
 	css.rel = 'stylesheet';
@@ -899,8 +895,6 @@ function mount(root, api) {
 			closeSortMenu();
 			if (settingsModal && settingsModal.isOpen())
 				(settingsModal.handleEscape ? settingsModal.handleEscape() : settingsModal.close());
-			else if (updateModal && updateModal.isOpen())
-				updateModal.close();
 			else if (connModal && connModal.isOpen())
 				(connModal.handleEscape ? connModal.handleEscape() : connModal.close());
 			else if (deviceDrawer && deviceDrawer.isOpen())
@@ -937,382 +931,12 @@ function mount(root, api) {
 		window.removeEventListener('maofan-open-settings', onOpenSettingsEvent);
 		if (settingsModal)
 			settingsModal.close();
-		if (updateModal)
-			updateModal.close();
 		if (connModal && connModal.destroy)
 			connModal.destroy();
 		else if (connModal)
 			connModal.close();
 		if (deviceDrawer)
 			deviceDrawer.close();
-	}
-
-	function normalizeUpdatePayload(raw) {
-		if (!raw || typeof raw !== 'object')
-			return null;
-		var ver = String(raw.version || raw.tag_name || '').trim().replace(/^v/i, '');
-		if (!ver)
-			return null;
-		var notes = [];
-		if (Array.isArray(raw.notes)) {
-			notes = raw.notes.filter(Boolean).map(String);
-		} else if (typeof raw.body === 'string' && raw.body.trim()) {
-			notes = raw.body.split(/\r?\n/).map(function(line) {
-				return line.replace(/^\s*[-*•]\s*/, '').trim();
-			}).filter(Boolean).slice(0, 8);
-		}
-		var date = String(raw.date || (raw.published_at ? String(raw.published_at).slice(0, 10) : '') || '').trim();
-		var releaseUrl = String(raw.release_url || raw.html_url || '').trim();
-		var installCmd = String(raw.install_cmd || '').trim();
-		return {
-			version: ver,
-			date: date,
-			notes: notes,
-			release_url: /^https?:\/\//i.test(releaseUrl) ? releaseUrl : '',
-			install_cmd: installCmd
-		};
-	}
-
-	function copyText(text) {
-		var str = String(text || '');
-		if (!str)
-			return Promise.resolve(false);
-		function fallbackCopy() {
-			try {
-				var ta = document.createElement('textarea');
-				ta.value = str;
-				ta.setAttribute('readonly', '');
-				ta.style.position = 'fixed';
-				ta.style.top = '0';
-				ta.style.left = '-9999px';
-				ta.style.fontSize = '16px';
-				ta.style.opacity = '0';
-				document.body.appendChild(ta);
-				ta.focus({ preventScroll: true });
-				ta.select();
-				ta.setSelectionRange(0, str.length);
-				var ok = false;
-				try {
-					ok = document.execCommand('copy');
-				} catch (e) {
-					ok = false;
-				}
-				document.body.removeChild(ta);
-				return ok;
-			} catch (e) {
-				return false;
-			}
-		}
-		if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
-			return navigator.clipboard.writeText(str).then(function() {
-				return true;
-			}).catch(function() {
-				return fallbackCopy();
-			});
-		}
-		return Promise.resolve(fallbackCopy());
-	}
-
-	function selectElementText(node) {
-		try {
-			var range = document.createRange();
-			range.selectNodeContents(node);
-			var sel = window.getSelection();
-			if (sel) {
-				sel.removeAllRanges();
-				sel.addRange(range);
-			}
-		} catch (e) {}
-	}
-
-	function createUpdateModal() {
-		var openState = false;
-		var currentInfo = null;
-		var upgrading = false;
-		var pollTimer = null;
-		var reloadTimer = null;
-		var backdrop = el('div', 'mf-overlay-backdrop mf-modal-backdrop');
-		backdrop.style.display = 'none';
-
-		var modal = el('div', 'mf-modal mf-update-modal');
-		modal.setAttribute('role', 'dialog');
-		modal.setAttribute('aria-modal', 'true');
-		modal.setAttribute('aria-label', _('New version available'));
-
-		var titleEl = el('h3', '', _('New version available'));
-		var closeBtn = el('button', 'mf-icon-btn');
-		closeBtn.type = 'button';
-		closeBtn.setAttribute('aria-label', _('Close'));
-		closeBtn.appendChild(icon('close', 'mf-ico'));
-		var head = add(el('div', 'mf-modal-head'), [
-			add(el('div', 'mf-modal-title-wrap'), [titleEl]),
-			closeBtn
-		]);
-
-		var verBadge = el('span', 'mf-badge-sm ok', '');
-		var dateEl = el('span', 'mf-note', '');
-		var notesList = el('ol', 'mf-upd-notes');
-
-		// Web online upgrade controls & live progress panel
-		var mirrorCheck = document.createElement('input');
-		mirrorCheck.type = 'checkbox';
-		mirrorCheck.className = 'mf-set-checkbox';
-		mirrorCheck.checked = true;
-		var mirrorRow = add(el('label', 'mf-set-check-row mf-upg-mirror'), [
-			mirrorCheck,
-			el('span', '', _('Use the official CDN mirror (mao.fan, with automatic fallback to a direct connection)'))
-		]);
-
-		var upgStageEl = el('span', 'mf-upg-stage', '');
-		var upgPctEl = el('strong', 'mf-upg-pct', '0%');
-		var upgFillEl = el('div', 'mf-bar-fill mf-bar-down');
-		var upgLogEl = el('pre', 'mf-upg-log', '');
-		var upgBox = add(el('div', 'mf-upg-box'), [
-			add(el('div', 'mf-upg-head'), [upgStageEl, upgPctEl]),
-			add(el('div', 'mf-bar-track mf-upg-bar'), [upgFillEl]),
-			upgLogEl
-		]);
-		upgBox.style.display = 'none';
-
-		var cmdLabel = el('div', 'mf-upg-cmd-label', _('Or upgrade manually via SSH:'));
-		var cmdBox = el('div', 'mf-upd-cmd-box');
-		var cmdCode = el('code', 'mf-upd-cmd-code', '');
-		var copyCmdBtn = el('button', 'mf-btn mf-btn-xs', _('Copy'));
-		copyCmdBtn.type = 'button';
-		add(cmdBox, [cmdCode, copyCmdBtn]);
-		var cmdWrap = add(el('div', 'mf-upg-cmd-wrap'), [cmdLabel, cmdBox]);
-		cmdWrap.style.display = 'none';
-
-		var body = add(el('div', 'mf-upd-body'), [
-			add(el('div', 'mf-upd-meta'), [verBadge, dateEl]),
-			notesList,
-			mirrorRow,
-			upgBox,
-			cmdWrap
-		]);
-
-		var ignoreBtn = el('button', 'mf-btn mf-btn-sm', _('Ignore this version'));
-		ignoreBtn.type = 'button';
-		var goLink = el('a', 'mf-btn mf-btn-sm mf-upd-go', _('Release page ↗'));
-		goLink.target = '_blank';
-		goLink.rel = 'noreferrer';
-		var upgBtn = el('button', 'mf-btn mf-btn-sm mf-primary', _('Upgrade online now'));
-		upgBtn.type = 'button';
-		var foot = add(el('div', 'mf-upd-foot mf-upg-foot'), [
-			add(el('div', 'mf-upg-foot-left'), [ignoreBtn, goLink]),
-			upgBtn
-		]);
-
-		add(modal, [head, body, foot]);
-		backdrop.appendChild(modal);
-		root.appendChild(backdrop);
-
-		function stopPolling() {
-			clearTimeout(pollTimer);
-			pollTimer = null;
-		}
-
-		function setUpgradingUI(active) {
-			upgrading = !!active;
-			mirrorCheck.disabled = upgrading;
-			ignoreBtn.disabled = upgrading;
-			upgBtn.disabled = upgrading;
-		}
-
-		function renderUpgradeState(st) {
-			if (!st || st.state === 'idle')
-				return;
-			upgBox.style.display = '';
-			var pct = Math.max(0, Math.min(100, Number(st.percent) || 0));
-			setText(upgStageEl, core.backendText(st.message) || (st.state === 'running' ? _('Running the online upgrade…') : ''));
-			setText(upgPctEl, pct + '%');
-			upgFillEl.style.width = pct + '%';
-			if (st.log) {
-				upgLogEl.textContent = st.log;
-				upgLogEl.style.display = '';
-				upgLogEl.scrollTop = upgLogEl.scrollHeight;
-			} else {
-				upgLogEl.style.display = 'none';
-			}
-
-			if (st.state === 'running') {
-				setUpgradingUI(true);
-				upgBox.className = 'mf-upg-box is-running';
-				upgFillEl.className = 'mf-bar-fill mf-bar-down';
-				setText(upgBtn, _('Upgrading…'));
-				clearTimeout(pollTimer);
-				pollTimer = setTimeout(pollUpgradeStatus, 1000);
-			} else if (st.state === 'done') {
-				stopPolling();
-				setUpgradingUI(false);
-				upgBox.className = 'mf-upg-box is-done';
-				upgFillEl.className = 'mf-bar-fill mf-bar-ok';
-				upgFillEl.style.width = '100%';
-				setText(upgPctEl, '100%');
-				setText(upgBtn, _('Refresh page now'));
-				upgBtn.onclick = function() {
-					clearTimeout(reloadTimer);
-					window.location.reload();
-				};
-				try {
-					localStorage.removeItem('maofan-update-cache');
-					localStorage.removeItem('maofan-update-dismissed');
-				} catch (e) {}
-				clearTimeout(reloadTimer);
-				reloadTimer = setTimeout(function() {
-					window.location.reload();
-				}, 3200);
-			} else if (st.state === 'error') {
-				stopPolling();
-				setUpgradingUI(false);
-				upgBox.className = 'mf-upg-box is-err';
-				upgFillEl.className = 'mf-bar-fill mf-bar-danger';
-				setText(upgBtn, _('Retry online upgrade'));
-				upgBtn.onclick = startOnlineUpgrade;
-			}
-		}
-
-		async function pollUpgradeStatus() {
-			if (!openState || !api.upgradeStatus)
-				return;
-			try {
-				var st = await api.upgradeStatus();
-				if (!openState)
-					return;
-				if (st && st.ok !== false)
-					renderUpgradeState(st);
-			} catch (e) {
-				if (upgrading && openState) {
-					// During rpcd reload right at completion, keep polling gently
-					clearTimeout(pollTimer);
-					pollTimer = setTimeout(pollUpgradeStatus, 1500);
-				}
-			}
-		}
-
-		async function startOnlineUpgrade() {
-			if (upgrading || !api.upgradeStart)
-				return;
-			clearTimeout(reloadTimer);
-			setUpgradingUI(true);
-			upgBox.style.display = '';
-			upgBox.className = 'mf-upg-box is-running';
-			upgFillEl.className = 'mf-bar-fill mf-bar-down';
-			upgFillEl.style.width = '8%';
-			setText(upgPctEl, '8%');
-			setText(upgStageEl, _('Starting the background upgrade task…'));
-			upgLogEl.textContent = '';
-			upgLogEl.style.display = 'none';
-			setText(upgBtn, _('Upgrading…'));
-			try {
-				var res = await api.upgradeStart({
-					use_mirror: !!mirrorCheck.checked,
-					target: (currentInfo && currentInfo.version) ? currentInfo.version : ''
-				});
-				if (!res || res.ok === false)
-					throw Error(core.backendText((res && res.error) || _('Unable to initiate online upgrade')));
-				clearTimeout(pollTimer);
-				pollTimer = setTimeout(pollUpgradeStatus, 700);
-			} catch (e) {
-				renderUpgradeState({
-					state: 'error',
-					percent: 0,
-					message: _('Startup failed: %s').format(e.message || e),
-					log: ''
-				});
-			}
-		}
-
-		upgBtn.onclick = startOnlineUpgrade;
-
-		function close() {
-			if (!openState)
-				return;
-			openState = false;
-			stopPolling();
-			backdrop.classList.remove('is-open');
-			setTimeout(function() {
-				if (!openState)
-					backdrop.style.display = 'none';
-			}, 180);
-		}
-
-		closeBtn.onclick = close;
-		backdrop.onclick = function(ev) {
-			if (ev.target === backdrop && !upgrading)
-				close();
-		};
-
-		copyCmdBtn.onclick = function() {
-			var txt = cmdCode.textContent || '';
-			if (!txt)
-				return;
-			copyText(txt).then(function(ok) {
-				if (ok) {
-					setText(copyCmdBtn, _('Copied ✓'));
-				} else {
-					selectElementText(cmdCode);
-					setText(copyCmdBtn, _('Copy manually'));
-				}
-				setTimeout(function() { setText(copyCmdBtn, _('Copy')); }, 1800);
-			});
-		};
-
-		ignoreBtn.onclick = function() {
-			if (latestUpdateInfo && latestUpdateInfo.version) {
-				try { localStorage.setItem('maofan-update-dismissed', latestUpdateInfo.version); } catch (e) {}
-			}
-			if (ui && ui.updatePill)
-				ui.updatePill.style.display = 'none';
-			close();
-		};
-
-		return {
-			open: function(info) {
-				if (!info)
-					return;
-				currentInfo = info;
-				var canOnline = !!(api.upgradeStart && api.upgradeStatus);
-				mirrorRow.style.display = canOnline ? '' : 'none';
-				upgBtn.style.display = canOnline ? '' : 'none';
-				if (!upgrading) {
-					upgBox.style.display = 'none';
-					setText(upgBtn, _('Upgrade online now'));
-					upgBtn.onclick = startOnlineUpgrade;
-				}
-				setText(verBadge, 'v' + VERSION + ' → v' + info.version);
-				setText(dateEl, info.date ? _('Published on %s').format(info.date) : '');
-				var lis = (info.notes && info.notes.length ? info.notes : [_('Includes interface optimizations and bug fixes. Upgrading to the latest version is recommended.')]).map(function(item) {
-					return el('li', '', item);
-				});
-				notesList.replaceChildren.apply(notesList, lis);
-				if (info.install_cmd) {
-					setText(cmdCode, info.install_cmd);
-					cmdWrap.style.display = '';
-				} else {
-					cmdWrap.style.display = 'none';
-				}
-				if (info.release_url) {
-					goLink.href = info.release_url;
-					goLink.style.display = '';
-				} else {
-					goLink.style.display = 'none';
-				}
-				openState = true;
-				backdrop.style.display = 'flex';
-				requestAnimationFrame(function() {
-					backdrop.classList.add('is-open');
-				});
-				if (canOnline) {
-					api.upgradeStatus().then(function(st) {
-						if (openState && st && st.state === 'running')
-							renderUpgradeState(st);
-					}).catch(function() {});
-				}
-			},
-			close: close,
-			isOpen: function() { return openState; }
-		};
 	}
 
 	function createSettingsModal() {
@@ -1378,23 +1002,14 @@ function mount(root, api) {
 
 		var wpSelect = el('select', 'mf-set-input');
 		[
-			['bing', _('Bing daily 4K wallpaper (default)')],
-			['local', _('Rotate local directory (/www/luci-static/maofan/background/)')],
-			['gradient', _('Built-in fluid gradient (no network requests)')]
+			['local', _('Images in /www/luci-static/maofan/background/ (default)')],
+			['gradient', _('Built-in gradient')]
 		].forEach(function(opt) {
 			var o = document.createElement('option');
 			o.value = opt[0];
 			o.textContent = opt[1];
 			wpSelect.appendChild(o);
 		});
-
-		var updCheck = document.createElement('input');
-		updCheck.type = 'checkbox';
-		updCheck.className = 'mf-set-checkbox';
-		var updLabel = add(el('label', 'mf-set-check-row'), [
-			updCheck,
-			el('span', '', _('Check for new versions in the background (every 24 hours)'))
-		]);
 
 		var exportBtn = el('button', 'mf-set-link-btn', _('Download backup'));
 		exportBtn.type = 'button';
@@ -1564,7 +1179,6 @@ function mount(root, api) {
 			makeField(_('Temperature display layout'), [tempSelect]),
 			makeField(_('Custom brand title'), [brandInput]),
 			makeField(_('Login page wallpaper mode'), [wpSelect]),
-			updLabel,
 			backupRow,
 			msgEl
 		]);
@@ -1576,7 +1190,7 @@ function mount(root, api) {
 			d: 'M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z'
 		}));
 		var ghLink = el('a', 'mf-set-link mf-set-gh');
-		ghLink.href = 'https://github.com/huladabang/luci-theme-maofan';
+		ghLink.href = 'https://github.com/ouor/luci-theme-maofan';
 		ghLink.target = '_blank';
 		ghLink.rel = 'noreferrer';
 		ghLink.title = _('View the MaoFan theme GitHub project page');
@@ -1600,12 +1214,8 @@ function mount(root, api) {
 		sponsorLink.setAttribute('aria-label', _('Support the author'));
 		sponsorLink.appendChild(heartSvg);
 
-		var checkUpdBtn = el('button', 'mf-set-link-btn', _('Check for updates'));
-		checkUpdBtn.type = 'button';
 		var footMeta = add(el('div', 'mf-set-foot-meta'), [
 			add(el('span', 'mf-set-ver-group'), [ghLink, verMeta]),
-			el('span', 'mf-set-sep', '·'),
-			checkUpdBtn,
 			el('span', 'mf-set-sep', '·'),
 			sponsorLink
 		]);
@@ -1618,34 +1228,6 @@ function mount(root, api) {
 			footMeta,
 			add(el('div', 'mf-set-foot-actions'), [cancelBtn, saveBtn])
 		]);
-
-		checkUpdBtn.onclick = async function() {
-			if (checkUpdBtn.disabled)
-				return;
-			checkUpdBtn.disabled = true;
-			setText(checkUpdBtn, _('Checking…'));
-			setMsg('', false);
-			try {
-				var updUrl = (latest && latest.update && latest.update.url) || 'https://mao.fan/openwrt/theme/latest.json';
-				var info = await fetchUpdateInfo(updUrl);
-				if (!info)
-					throw Error(_('Unable to parse version information'));
-				if (core.compareVersion(info.version, VERSION) > 0) {
-					try { localStorage.removeItem('maofan-update-dismissed'); } catch (e) {}
-					applyUpdateInfo(info);
-					close();
-					if (updateModal)
-						updateModal.open(info);
-				} else {
-					setMsg(_('Already running the latest version v%s').format(VERSION), false);
-				}
-			} catch (e) {
-				setMsg(_('Update check failed; verify the internet connection and try again'), true);
-			} finally {
-				checkUpdBtn.disabled = false;
-				setText(checkUpdBtn, _('Check for updates'));
-			}
-		};
 
 		add(modal, [head, body, foot]);
 		backdrop.appendChild(modal);
@@ -1715,9 +1297,7 @@ function mount(root, api) {
 			navSelect.value = st.nav_layout === 'top' ? 'top' : 'side';
 			tempSelect.value = st.temp_layout === 'stack' ? 'stack' : 'grid';
 			brandInput.value = st.brand_title || '';
-			var wm = st.wallpaper_mode || 'bing';
-			wpSelect.value = (wm === 'local' || wm === 'gradient') ? wm : 'bing';
-			updCheck.checked = st.update_check !== false;
+			wpSelect.value = st.wallpaper_mode === 'gradient' ? 'gradient' : 'local';
 		}
 
 		function applySettings(st) {
@@ -1766,8 +1346,7 @@ function mount(root, api) {
 					nav_layout: navSelect.value === 'top' ? 'top' : 'side',
 					temp_layout: tempSelect.value === 'stack' ? 'stack' : 'grid',
 					brand_title: String(brandInput.value || '').trim(),
-					wallpaper_mode: wpSelect.value || 'bing',
-					update_check: !!updCheck.checked
+					wallpaper_mode: wpSelect.value
 				});
 				if (!res || res.ok === false)
 					throw Error(core.backendText((res && res.error) || _('Save failed')));
@@ -1813,119 +1392,15 @@ function mount(root, api) {
 		};
 	}
 
-	function applyUpdateInfo(info) {
-		if (!info || !ui || !ui.updatePill)
-			return;
-		if (core.compareVersion(info.version, VERSION) <= 0) {
-			ui.updatePill.style.display = 'none';
-			return;
-		}
-		var dismissed = '';
-		try { dismissed = localStorage.getItem('maofan-update-dismissed') || ''; } catch (e) {}
-		if (dismissed === info.version) {
-			ui.updatePill.style.display = 'none';
-			return;
-		}
-		latestUpdateInfo = info;
-		setText(ui.updatePill, _('New version v%s ↑').format(info.version));
-		ui.updatePill.style.display = '';
-	}
-
-	function fetchUpdateInfo(url) {
-		if (typeof fetch !== 'function' || !/^https?:\/\//i.test(String(url || '').trim()))
-			return Promise.reject(Error(_('Unable to request update source')));
-		var cleanUrl = String(url).trim();
-		var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
-		var tId = ctrl ? setTimeout(function() { ctrl.abort(); }, 4500) : null;
-		return fetch(cleanUrl, {
-			method: 'GET',
-			cache: 'no-store',
-			signal: ctrl ? ctrl.signal : undefined
-		}).then(function(resp) {
-			if (!resp.ok)
-				throw Error('HTTP ' + resp.status);
-			return resp.json();
-		}).then(function(data) {
-			var info = normalizeUpdatePayload(data);
-			try {
-				localStorage.setItem('maofan-update-cache', JSON.stringify({
-					url: cleanUrl,
-					ts: Date.now(),
-					info: info
-				}));
-			} catch (e) {}
-			return info;
-		}).finally(function() {
-			if (tId)
-				clearTimeout(tId);
-		});
-	}
-
-	function maybeCheckUpdate(cfgObj) {
-		if (updateChecked || !cfgObj || cfgObj.enabled === false || !cfgObj.url)
-			return;
-		updateChecked = true;
-		var url = String(cfgObj.url).trim();
-		if (!/^https?:\/\//i.test(url))
-			return;
-
-		var nowMs = Date.now();
-		try {
-			var cachedRaw = localStorage.getItem('maofan-update-cache');
-			if (cachedRaw) {
-				var cached = JSON.parse(cachedRaw);
-				if (cached && cached.url === url && (nowMs - (cached.ts || 0)) < 86400000) {
-					if (cached.info)
-						applyUpdateInfo(cached.info);
-					return;
-				}
-			}
-		} catch (e) {}
-
-		if (typeof fetch !== 'function')
-			return;
-
-		setTimeout(function() {
-			if (stopped)
-				return;
-			fetchUpdateInfo(url).then(function(info) {
-				if (info && !stopped)
-					applyUpdateInfo(info);
-			}).catch(function() {
-				// Quietly ignore offline / 404 / timeout without disturbing the user
-			});
-		}, 1500);
-	}
-
-	async function triggerNat() {
-		try {
-			await api.nat();
-			errorText = '';
-			schedule(300);
-		} catch (e) {
-			errorText = _('Unable to start detection: %s').format(e.message || e);
-			if (latest)
-				updateView(latest);
-		}
-	}
-
 	function ensureSkeleton() {
 		if (ui)
 			return ui;
 
 		root.replaceChildren();
 
-		// Top bar: Model + optional Update Pill + Reboot
+		// Top bar: model + reboot
 		var modelEl = el('strong', 'mf-model', 'OpenWrt');
-		var updatePill = el('button', 'mf-update-pill', '');
-		updatePill.type = 'button';
-		updatePill.style.display = 'none';
-		updatePill.title = _('View release notes for the new version');
-		updatePill.onclick = function() {
-			if (latestUpdateInfo && updateModal)
-				updateModal.open(latestUpdateInfo);
-		};
-		var topLeft = add(el('div', 'mf-top-left'), [modelEl, updatePill]);
+		var topLeft = add(el('div', 'mf-top-left'), [modelEl]);
 		var rebootBtn = button(_('Reboot router'), async function() {
 			try {
 				await api.reboot();
@@ -1940,12 +1415,9 @@ function mount(root, api) {
 		// Status banner
 		var statusDot = el('span', 'mf-pulse-dot');
 		var statusWanText = el('strong', '', _('Network test in progress'));
-		var statusDevText = el('span', '', _('0 devices found'));
 		var statusUptimeText = el('span', '', _('Uptime —'));
 		var statusEl = add(el('div', 'mf-status'), [
 			add(el('span', 'mf-status-item'), [statusDot, statusWanText]),
-			el('span', 'mf-status-sep', ''),
-			add(el('span', 'mf-status-item'), [icon('devices', 'mf-status-ico'), statusDevText]),
 			el('span', 'mf-status-sep', ''),
 			add(el('span', 'mf-status-item'), [icon('clock', 'mf-status-ico'), statusUptimeText])
 		]);
@@ -1953,7 +1425,7 @@ function mount(root, api) {
 		var errorEl = el('div', 'mf-notice warn', '');
 		errorEl.style.display = 'none';
 
-		// 4 KPI metric cards
+		// KPI metric cards
 		function makeRateCard(title, iconName, colorCls, noteText) {
 			var c = el('section', 'mf-card mf-kpi');
 			var head = add(el('div', 'mf-kpi-head'), [
@@ -1971,31 +1443,17 @@ function mount(root, api) {
 		var downCard = makeRateCard(_('Download speed'), 'down', 'mf-down', _('WAN actual receive rate'));
 		var upCard = makeRateCard(_('Upload speed'), 'up', 'mf-up', _('WAN actual transmit rate'));
 
-		// Connections KPI card (clickable to open live connections monitor)
-		var connCard = el('section', 'mf-card mf-kpi mf-kpi-clickable');
-		connCard.setAttribute('role', 'button');
-		connCard.setAttribute('tabindex', '0');
-		connCard.title = _('Click to view real-time connection details');
-		var connHead = add(el('div', 'mf-kpi-head'), [
-			icon('link', 'mf-kpi-ico'),
-			el('span', 'mf-kpi-title', _('Connections')),
-			el('span', 'mf-kpi-link', _('View details ›'))
-		]);
-		var connNumEl = el('span', 'mf-kpi-num', '—');
-		var connMaxEl = el('span', 'mf-kpi-max', '');
-		var connValWrap = add(el('div', 'mf-kpi-val'), [connNumEl, connMaxEl]);
-		var connFill = el('div', 'mf-bar-fill mf-bar-down');
-		var connPctEl = el('span', 'mf-bar-pct', '0%');
-		var connBarWrap = add(el('div', 'mf-bar-row'), [
-			add(el('div', 'mf-bar-track'), [connFill]),
-			connPctEl
-		]);
-		add(connCard, [connHead, connValWrap, connBarWrap]);
-		connCard.onclick = function() {
+		// Connected devices KPI card (click opens the live connections monitor)
+		var devCard = makeRateCard(_('Connected devices'), 'devices', '', '');
+		devCard.card.classList.add('mf-kpi-clickable');
+		devCard.card.setAttribute('role', 'button');
+		devCard.card.setAttribute('tabindex', '0');
+		devCard.card.firstChild.appendChild(el('span', 'mf-kpi-link', _('View connections ›')));
+		devCard.card.onclick = function() {
 			if (connModal)
 				connModal.open('');
 		};
-		connCard.onkeydown = function(ev) {
+		devCard.card.onkeydown = function(ev) {
 			if (ev.key === 'Enter' || ev.key === ' ') {
 				ev.preventDefault();
 				if (connModal)
@@ -2003,32 +1461,10 @@ function mount(root, api) {
 			}
 		};
 
-		// NAT KPI card with capsule badge + compact refresh button
-		var natCard = el('section', 'mf-card mf-kpi');
-		var natBtn = button(_('Refresh'), triggerNat, 'mf-btn mf-btn-xs', 'refresh');
-		natBtn.title = _('Retest NAT type');
-		var natTitleEl = el('span', 'mf-kpi-title', _('NAT type'));
-		var natHead = add(el('div', 'mf-kpi-head'), [
-			icon('nat', 'mf-kpi-ico'),
-			natTitleEl,
-			natBtn
-		]);
-		var natBadge = el('span', 'mf-badge muted', _('Not yet detected'));
-		var natValWrap = add(el('div', 'mf-kpi-val mf-kpi-badge-wrap'), [natBadge]);
-		var natNote = el('span', 'mf-note', _('Waiting for test'));
-		var natExtLink = el('a', 'mf-kpi-ext-link', _('Test NAT ↗'));
-		natExtLink.href = 'https://mao.fan/mynat';
-		natExtLink.target = '_blank';
-		natExtLink.rel = 'noreferrer';
-		natExtLink.title = _('Open mao.fan/mynat to test your NAT type online');
-		var natFoot = add(el('div', 'mf-nat-foot'), [natNote, natExtLink]);
-		add(natCard, [natHead, natValWrap, natFoot]);
-
 		var metrics = add(el('div', 'mf-metrics'), [
 			downCard.card,
 			upCard.card,
-			connCard,
-			natCard
+			devCard.card
 		]);
 
 		// Full-width Hardware Ports Strip Card (Ethernet + USB)
@@ -2101,7 +1537,6 @@ function mount(root, api) {
 			return { row: rowEl, labelEl: labelEl, valEl: valEl };
 		}
 		var wanIpRow = makeInfoRow('WAN IPv4');
-		var pubIpRow = makeInfoRow(_('Public IPv4'));
 		var gwRow = makeInfoRow(_('Default gateway'));
 		var gwLatPill = el('span', 'mf-badge-sm muted mf-gw-lat-pill', '—');
 		var gwLatRow = add(el('div', 'mf-row'), [
@@ -2118,17 +1553,12 @@ function mount(root, api) {
 			row: add(el('div', 'mf-row mf-row-ipv6'), [el('span', 'mf-row-label', 'IPv6'), ipv6ValEl]),
 			valEl: ipv6ValEl
 		};
-		var ponValEl = el('div', 'mf-pon-val');
-		var ponRowEl = add(el('div', 'mf-row mf-row-pon'), [el('span', 'mf-row-label', _('Optical link')), ponValEl]);
-		ponRowEl.style.display = 'none';
 		var internetRows = add(el('div', 'mf-internet-rows'), [
 			wanIpRow.row,
-			pubIpRow.row,
 			gwRow.row,
 			gwLatRow,
 			dnsRow.row,
-			ipv6Row.row,
-			ponRowEl
+			ipv6Row.row
 		]);
 
 		add(internetCard, [
@@ -2383,7 +1813,6 @@ function mount(root, api) {
 			icon: icon,
 			guessIcon: guessDeviceIcon
 		};
-		updateModal = createUpdateModal();
 		settingsModal = createSettingsModal();
 		connModal = overlays.createConnectionsModal(root, api, overlayHelpers);
 		deviceDrawer = overlays.createDeviceDrawer(root, api, overlayHelpers, {
@@ -2404,11 +1833,9 @@ function mount(root, api) {
 
 		ui = {
 			modelEl: modelEl,
-			updatePill: updatePill,
 			statusEl: statusEl,
 			statusDot: statusDot,
 			statusWanText: statusWanText,
-			statusDevText: statusDevText,
 			statusUptimeText: statusUptimeText,
 			errorEl: errorEl,
 			downNum: downCard.numEl,
@@ -2417,15 +1844,8 @@ function mount(root, api) {
 			upNum: upCard.numEl,
 			upUnit: upCard.unitEl,
 			upNote: upCard.noteEl,
-			connNum: connNumEl,
-			connMax: connMaxEl,
-			connFill: connFill,
-			connPct: connPctEl,
-			natBadge: natBadge,
-			natNote: natNote,
-			natBtn: natBtn,
-			natCard: natCard,
-			natTitleEl: natTitleEl,
+			devNum: devCard.numEl,
+			devNote: devCard.noteEl,
 			portsCard: portsCard,
 			portsActivePill: portsActivePill,
 			hwPortsRow: hwPortsRow,
@@ -2441,13 +1861,10 @@ function mount(root, api) {
 			wanProtoText: wanProtoText,
 			wanIpLabel: wanIpRow.labelEl,
 			wanIpEl: wanIpRow.valEl,
-			pubIpEl: pubIpRow.valEl,
 			gwEl: gwRow.valEl,
 			gwLatPill: gwLatPill,
 			dnsEl: dnsRow.valEl,
 			ipv6El: ipv6Row.valEl,
-			ponRowEl: ponRowEl,
-			ponValEl: ponValEl,
 			devicesCard: devicesCard,
 			tabOnlineBtn: tabOnlineBtn,
 			tabOfflineBtn: tabOfflineBtn,
@@ -2702,8 +2119,7 @@ function mount(root, api) {
 		} else {
 			item.title = _('%s (%s) · %s').format(label, p.name, up ? _('Connected') : _('Disconnected')) +
 				(p.speed > 0 ? (' · ' + p.speed + ' Mbps') : (p.speed_text ? (' · ' + p.speed_text) : '')) +
-				(duplexText ? (' · ' + duplexText) : '') +
-				(p.pon_rx != null ? (' · ' + _('Rx power') + ' ' + p.pon_rx.toFixed(1) + ' dBm') : '');
+				(duplexText ? (' · ' + duplexText) : '');
 		}
 		add(item, [
 			iconBox,
@@ -2876,16 +2292,11 @@ function mount(root, api) {
 
 		var modelName = (s.board && s.board.model) || 'OpenWrt';
 		setText(ui.modelEl, modelName);
-		if (s.update)
-			maybeCheckUpdate(s.update);
 
 		var wanSummary = core.summarizeWans(s.wans, s.wan);
 		var isMultiWan = wanSummary.total > 1;
 		var activeWan = core.pickActiveWan(wanSummary.list, selectedWanName, s.wan) || s.wan;
 		selectedWanName = activeWan ? activeWan.name : null;
-		var activeNat = isMultiWan
-			? (activeWan && activeWan.nat)
-			: ((activeWan && activeWan.nat !== undefined) ? activeWan.nat : s.nat);
 		var uplink = core.uplink(activeWan || s.wan);
 
 		ui.statusEl.classList.toggle('is-down', wanSummary.state === 'down');
@@ -2905,8 +2316,6 @@ function mount(root, api) {
 		}
 		setText(ui.statusWanText, statusWanText);
 		setText(ui.wanIpLabel, isMultiWan ? 'WAN IPv4' : uplink.ipLabel);
-		setText(ui.natTitleEl, isMultiWan ? _('NAT type') : uplink.natTitle);
-		setText(ui.statusDevText, N_((s.clients || []).length, '%d online client', '%d online clients').format((s.clients || []).length));
 		setText(ui.statusUptimeText, _('Uptime %s').format(formatUptime(s.uptime)));
 
 		if (errorText) {
@@ -2957,49 +2366,11 @@ function mount(root, api) {
 			ui.upNote.title = upNoteText;
 		}
 
-		// KPI: Connections with progress bar
-		var cCount = s.connections && s.connections.count;
-		var cMax = s.connections && s.connections.max;
-		setText(ui.connNum, cCount == null ? '—' : cCount.toLocaleString());
-		setText(ui.connMax, cMax ? (' / ' + cMax.toLocaleString()) : '');
-		var cPct = (cCount != null && cMax > 0) ? Math.min(100, (cCount / cMax) * 100) : 0;
-		ui.connFill.style.width = Math.max(cPct > 0 ? 2 : 0, cPct).toFixed(1) + '%';
-		ui.connFill.className = 'mf-bar-fill ' + (cPct >= 85 ? 'mf-bar-danger' : (cPct >= 65 ? 'mf-bar-warn' : 'mf-bar-down'));
-		setText(ui.connPct, cPct < 1 && cPct > 0 ? cPct.toFixed(1) + '%' : Math.round(cPct) + '%');
-
-		// KPI: NAT badge (unified Chinese labels, no hover tooltip)
-		var natMap = {
-			open: { text: _('Direct public connection'), cls: 'ok' },
-			'full-cone': { text: _('NAT1 · full cone'), cls: 'ok' },
-			restricted: { text: _('NAT2 · restricted cone'), cls: 'info' },
-			'port-restricted': { text: _('NAT3 · port-restricted'), cls: 'warn' },
-			symmetric: { text: _('NAT4 · symmetric'), cls: 'danger' },
-			unknown: { text: _('Unable to make a complete determination'), cls: 'muted' }
-		};
-		var natInfo;
-		if (s.nat_running)
-			natInfo = { text: _('Testing…'), cls: 'info' };
-		else if (activeNat && s.time - activeNat.time > 86400)
-			natInfo = { text: _('Result expired'), cls: 'muted' };
-		else if (activeNat && activeNat.type === 'unknown' && activeNat.error && activeNat.error.indexOf('maofan-stun') >= 0)
-			natInfo = { text: _('Online test required'), cls: 'muted' };
-		else
-			natInfo = natMap[(activeNat || {}).type] || { text: _('Not yet detected'), cls: 'muted' };
-
-		var longNatBadge = natInfo.text.length >= 16;
-		ui.natBadge.className = 'mf-badge ' + natInfo.cls + (longNatBadge ? ' is-compact' : '');
-		setText(ui.natBadge, natInfo.text);
-		var natScope = isMultiWan ? (activeWan.label || activeWan.name) : uplink.natNote;
-		var natNote = natScope + ' · ' + (s.nat_running ? _('Testing') : ((!activeWan || !activeWan.up) ? _('Offline') : _('Pending detection')));
-		if (activeNat && activeNat.time) {
-			var ageMin = Math.max(0, Math.floor((s.time - activeNat.time) / 60));
-			var ageText = ageMin < 1 ? _('Just now') : (ageMin < 60 ? _('%d minutes ago').format(ageMin) : _('%d hours ago').format(Math.floor(ageMin / 60)));
-			natNote = natScope + ' · ' + ageText;
-		}
-		setText(ui.natNote, natNote);
-		ui.natBtn.disabled = !!s.nat_running;
-		ui.natBtn.classList.toggle('is-spinning', !!s.nat_running);
-		ui.natCard.removeAttribute('title');
+		// KPI: connected devices, split by access type
+		var clients = s.clients || [];
+		var wifiCount = clients.filter(function(c) { return /^Wi-Fi/i.test(c.access || ''); }).length;
+		setText(ui.devNum, String(clients.length));
+		setText(ui.devNote, _('Wi-Fi %d · Wired %d').format(wifiCount, clients.length - wifiCount));
 
 		renderTrafficChart();
 
@@ -3045,7 +2416,6 @@ function mount(root, api) {
 			? _('Bypass routing: access to the upstream network via the LAN port · %s').format(formatWanProto(activeWan && activeWan.proto))
 			: _('Internet access method: %s').format(formatWanProto(activeWan && activeWan.proto));
 		setText(ui.wanIpEl, activeWan && activeWan.ip);
-		setText(ui.pubIpEl, activeNat && activeNat.public_ip);
 		setText(ui.gwEl, activeWan && activeWan.gateway);
 		var lat = activeWan && activeWan.gateway_latency_ms;
 		if (lat != null && Number.isFinite(lat)) {
@@ -3125,40 +2495,6 @@ function mount(root, api) {
 				ui.ipv6El.replaceChildren(el('span', 'mf-row-val is-muted', _('No address obtained')));
 			}
 		}
-
-		if (s.pon && s.pon.device) {
-			var pon = s.pon;
-			var ponStateCls = pon.registered ? 'ok' : (pon.optical_signal ? 'warn' : 'danger');
-			var ponNodes = [el('span', 'mf-badge-sm ' + ponStateCls, core.backendText(pon.state_label) || (pon.registered ? _('Registered') : _('Unregistered')))];
-			var rxOk = typeof pon.rx_power === 'number';
-			var txOk = typeof pon.tx_power === 'number';
-			if (rxOk || txOk) {
-				var pParts = [];
-				if (rxOk) pParts.push(_('Rx') + ' ' + (pon.rx_power > 0 ? '+' : '') + pon.rx_power.toFixed(1));
-				if (txOk) pParts.push(_('Tx') + ' ' + (pon.tx_power > 0 ? '+' : '') + pon.tx_power.toFixed(1));
-				var pCls = 'mf-pon-power';
-				if (rxOk && (pon.rx_power < -27 || pon.rx_power > -6)) pCls += ' is-danger';
-				else if (rxOk && (pon.rx_power < -24 || pon.rx_power > -8)) pCls += ' is-warn';
-				ponNodes.push(el('span', pCls, pParts.join(' / ') + ' dBm'));
-			}
-			ui.ponValEl.replaceChildren.apply(ui.ponValEl, ponNodes);
-			var ponTips = [];
-			if (pon.mode_label) ponTips.push(_('Mode') + ': ' + pon.mode_label);
-			if (rxOk) ponTips.push(_('Rx power') + ': ' + pon.rx_power.toFixed(2) + ' dBm');
-			if (txOk) ponTips.push(_('Tx power') + ': ' + pon.tx_power.toFixed(2) + ' dBm');
-			if (typeof pon.temperature === 'number') ponTips.push(_('Module temperature') + ': ' + pon.temperature.toFixed(1) + '℃');
-			if (typeof pon.voltage === 'number') ponTips.push(_('Supply voltage') + ': ' + pon.voltage.toFixed(2) + ' V');
-			if (typeof pon.tx_bias === 'number') ponTips.push(_('Bias current') + ': ' + pon.tx_bias.toFixed(1) + ' mA');
-			if (pon.llid != null) ponTips.push('LLID: ' + pon.llid);
-			if (pon.bridge) ponTips.push(_('Bridge') + ': ' + pon.bridge);
-			ui.ponRowEl.title = ponTips.join(' · ');
-			ui.ponRowEl.style.display = '';
-		} else {
-			ui.ponRowEl.style.display = 'none';
-		}
-
-		var status = core.ipStatus(activeWan, activeNat, s.time);
-		ui.pubIpEl.title = status.text;
 
 		// Clients (Online & Offline)
 		var acc = s.accounting || {};
@@ -3369,8 +2705,6 @@ function mount(root, api) {
 				return d.band + ': ' + d.temp + '℃';
 			}).join(' · ');
 			tempNodes.push(makeTempGauge('Wi-Fi', _('Wi-Fi radio'), temps.wifi, wTip ? _('%s · Wireless RF chip temperature').format(wTip) : _('Wireless RF chip temperature')));
-		} else if (temps.pon != null) {
-			tempNodes.push(makeTempGauge(_('Optical'), _('Optical module temperature'), temps.pon, _('PON optical module sensor temperature (healthy range < 65°C)')));
 		}
 		if (!tempNodes.length)
 			tempNodes.push(el('span', 'mf-note', _('This device does not report temperature')));
@@ -3378,7 +2712,7 @@ function mount(root, api) {
 		ui.tempGrid.className = 'mf-temp-grid' + (tempLayout === 'stack' ? ' is-stack' : (tempNodes.length <= 1 ? ' is-single' : ''));
 		ui.tempGrid.replaceChildren.apply(ui.tempGrid, tempNodes);
 
-		// 3-column Acceleration, Congestion Control & FullCone status tiles (hw=green, sw/sfe=yellow, off=dashed gray)
+		// Acceleration & congestion control status tiles (hw=green, sw/sfe=yellow, off=dashed gray)
 		var feat = s.features || {};
 		function makeFeatTile(title, valueText, stateCls, tip) {
 			var tile = add(el('div', 'mf-feat-tile ' + stateCls), [
@@ -3400,17 +2734,9 @@ function mount(root, api) {
 		var ccaAlgo = ccaAlgoRaw ? ccaAlgoRaw.toUpperCase() : _('Not tested');
 		var ccaText = cca.enabled ? _('%s acceleration').format(ccaAlgo) : (ccaAlgoRaw ? _('%s default').format(ccaAlgo) : _('Not tested'));
 		var ccaCls = cca.enabled ? 'is-on' : (ccaAlgoRaw === 'cubic' ? 'is-info' : 'is-off');
-		var fc = feat.fullcone || {};
-		var fcOn = !!fc.enabled;
-		var fcText = fcOn ? (fc.provider === 'flowcone' ? 'FlowCone' : _('Enabled')) : _('Disabled');
-		var fcTip = fcOn
-			? (fc.provider === 'flowcone' ? _('FlowCone eBPF full-cone NAT is enabled') : _('Full-cone NAT is enabled'))
-			: _('Full-cone NAT is currently disabled');
-
 		ui.featuresWrap.replaceChildren(
 			makeFeatTile(_('Traffic acceleration'), offText, offCls, off.mode === 'hw' ? _('%s enabled (best performance)').format(offText) : (off.enabled ? _('Currently using %s (software acceleration; hardware acceleration disabled)').format(core.backendText(off.label) || offText) : _('Hardware acceleration, SFE, and software flow offloading are disabled'))),
-			makeFeatTile(_('Congestion control'), ccaText, ccaCls, cca.enabled ? _('%s TCP congestion control enabled').format(ccaAlgo) : (ccaAlgoRaw ? _('Currently using the kernel default algorithm %s; BBR is disabled').format(ccaAlgo) : _('No TCP congestion control algorithm detected'))),
-			makeFeatTile('FullCone NAT', fcText, fcOn ? 'is-on' : 'is-off', fcTip)
+			makeFeatTile(_('Congestion control'), ccaText, ccaCls, cca.enabled ? _('%s TCP congestion control enabled').format(ccaAlgo) : (ccaAlgoRaw ? _('Currently using the kernel default algorithm %s; BBR is disabled').format(ccaAlgo) : _('No TCP congestion control algorithm detected')))
 		);
 		ui.featuresWrap.style.display = '';
 
@@ -3465,7 +2791,7 @@ function mount(root, api) {
 			busy = false;
 			// #39/#52: responsive on fast routers, gently adapt on slower CPUs
 			var elapsed = Math.max(0, Date.now() - t0);
-			var nextMs = Math.max(4000, Math.min(12000, Math.round(elapsed * 2.5)));
+			var nextMs = Math.max(5000, Math.min(12000, Math.round(elapsed * 2.5)));
 			schedule(myEpoch !== settingsEpoch ? 80 : nextMs);
 		}
 	}

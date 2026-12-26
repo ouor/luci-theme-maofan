@@ -3,30 +3,7 @@ import fs from 'node:fs';
 // Run with `node --test tests/core.test.mjs` after running `python3 scripts/check-js.py`.
 import core from './core-runtime.mjs';
 
-for (const ip of ['8.8.8.8', '1.1.1.1', '223.5.5.5'])
-	assert.equal(core.public4(ip), true, ip);
-
-for (const ip of [
-	'0.0.0.0', '10.0.0.1', '100.64.0.1', '100.127.255.254', '127.0.0.1',
-	'169.254.1.1', '172.16.0.1', '192.168.1.1', '192.0.2.1', '198.18.0.1',
-	'198.51.100.1', '203.0.113.1', '224.0.0.1', '255.255.255.255',
-	'300.1.1.1', '::1', 'bad'
-])
-	assert.equal(core.public4(ip), false, ip);
-
 const wan = { up: true, ip: '8.8.8.8', device: 'pppoe-wan' };
-const nat = { time: 100, wan_ip: '8.8.8.8', device: 'pppoe-wan', public_ip: '8.8.8.8' };
-assert.equal(core.ipStatus(wan, nat, 110).kind, 'ok');
-assert.equal(core.ipStatus(wan, { ...nat, public_ip: '1.1.1.1' }, 110).kind, 'warn');
-assert.equal(core.ipStatus(wan, nat, 90000).kind, 'muted');
-assert.equal(core.ipStatus(wan, { ...nat, device: 'eth0' }, 110).kind, 'muted');
-assert.equal(core.ipStatus(wan, null, 110).kind, 'muted');
-assert.equal(
-	core.ipStatus({ ...wan, ip: '192.168.1.1' }, { ...nat, wan_ip: '192.168.1.1', public_ip: '192.168.1.1' }, 110).kind,
-	'muted'
-);
-assert.equal(core.ipStatus({ role: 'lan', up: false }, null, 110).text, 'LAN IPv4 not connected');
-
 // Uplink role labels: default WAN, LAN bypass router, LAN without gateway
 assert.deepEqual(
 	((u) => ({ role: u.role, bypass: u.bypass, status: u.status, rxNote: u.rxNote, ipLabel: u.ipLabel }))(core.uplink(wan)),
@@ -39,8 +16,6 @@ assert.equal(bypass.rxNote, 'LAN actual receive rate');
 assert.equal(bypass.txNote, 'LAN actual transmit rate');
 assert.equal(bypass.ipLabel, 'LAN IPv4');
 assert.equal(bypass.proto, 'Bypass router');
-assert.equal(bypass.natTitle, 'Upstream NAT');
-assert.equal(bypass.natNote, 'Upstream');
 assert.equal(core.uplink({ role: 'lan', up: true }).status, 'LAN connected');
 assert.equal(core.uplink({ role: 'lan', up: false }).status, 'LAN not connected');
 
@@ -70,12 +45,6 @@ assert.deepEqual(merged, [
 assert.deepEqual(core.rateParts(null), { num: '—', unit: '' });
 assert.deepEqual(core.rateParts(12500000), { num: '100.0', unit: 'Mbps' });
 assert.deepEqual(core.rateParts(25000), { num: '200', unit: 'Kbps' });
-
-assert.equal(core.compareVersion('v0.8.0', '0.7.4'), 1);
-assert.equal(core.compareVersion('0.8.0', '0.8.0'), 0);
-assert.equal(core.compareVersion('0.7.9', '0.8.0'), -1);
-assert.equal(core.compareVersion('0.8.0-r2', '0.8.0-r1'), 1);
-assert.equal(core.compareVersion('invalid', '0.8.0'), 0);
 
 // Multi-WAN summarization & selection
 const singleSummary = core.summarizeWans(null, { name: 'wan', up: true, ip: '1.2.3.4' });
@@ -152,4 +121,4 @@ assert.equal(core.pickActiveWan(null, null, { name: 'wan', up: true }).name, 'wa
 	}
 }
 
-console.log('Passed public-address, freshness, WAN isolation, uplink role labels, counter reset, CPU, rateParts, version, multi-WAN, ingestSamples and history merge checks');
+console.log('Passed uplink role labels, counter reset, CPU, rateParts, multi-WAN, ingestSamples and history merge checks');
