@@ -10,7 +10,17 @@ OpenWrt용 LuCI 테마 겸 가정용 네트워크 대시보드입니다.
 
 스크린샷의 Wi-Fi와 하드웨어 정보는 시험용 가짜 데이터입니다.
 
-<img src="docs/images/connections-ko.jpg" width="620" alt="연결 관계 그래프"> <img src="docs/images/mobile-ko.jpg" width="180" alt="모바일 화면">
+<img src="docs/images/connections-ko.jpg" width="600" alt="연결 관계 그래프"> <img src="docs/images/mobile-ko.jpg" width="180" alt="모바일 화면">
+
+## 시험 상태
+
+| 대상 | 상태 |
+| --- | --- |
+| OpenWrt 25.12.7, `.apk` | x86에서 가짜 Wi-Fi 데이터로 설치, 삭제, 화면 확인 |
+| OpenWrt 23.05와 24.10, `.ipk` | 이 포크에서는 시험하지 않음 |
+| 샤오미 R1CL 실기기 | 아직 시험하지 않음 |
+
+ucode 템플릿을 쓰는 LuCI가 필요해서 OpenWrt 22.03 이하에서는 동작하지 않습니다.
 
 ## 볼 수 있는 정보
 
@@ -52,13 +62,13 @@ opkg install ./maofan-data_*.ipk ./luci-app-maofan_*.ipk ./luci-theme-maofan_*.i
 opkg install ./luci-i18n-maofan-ko_*.ipk ./luci-i18n-maofan-theme-ko_*.ipk
 ```
 
-테마 켜기:
+테마와 한국어 켜기:
 
 ```sh
-uci set luci.main.mediaurlbase='/luci-static/maofan'; uci commit luci
+uci set luci.main.mediaurlbase='/luci-static/maofan'; uci set luci.main.lang='ko'; uci commit luci
 ```
 
-되돌리려면 값을 `/luci-static/bootstrap`으로 바꿉니다. LuCI 기본 메뉴까지 한국어로 보려면 공식 `luci-i18n-base-ko`도 설치하세요.
+기본 테마로 되돌리려면 `mediaurlbase`를 `/luci-static/bootstrap`으로 바꿉니다. LuCI 기본 메뉴까지 한국어로 보려면 공식 `luci-i18n-base-ko`도 설치하세요.
 
 설정 항목, 빌드, 번역 방법은 [영어 README](README.md#settings)에 있습니다.
 

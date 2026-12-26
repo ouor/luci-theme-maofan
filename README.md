@@ -9,7 +9,19 @@ optional Korean and Chinese language packs.
 
 ![Dashboard](docs/images/dashboard-ko.jpg)
 
+<img src="docs/images/connections-ko.jpg" width="600" alt="Live connections graph"> <img src="docs/images/mobile-ko.jpg" width="180" alt="Mobile layout">
+
 Screenshots show the Korean language pack with simulated Wi-Fi and hardware data.
+
+## Status
+
+| Target | State |
+| --- | --- |
+| OpenWrt 25.12.7, `.apk` | Install, removal and the interface tested on x86 with simulated Wi-Fi |
+| OpenWrt 23.05 and 24.10, `.ipk` | Not tested in this fork |
+| Xiaomi R1CL hardware | Not tested yet |
+
+LuCI must use ucode templates, so OpenWrt 22.03 and older do not work.
 
 ## What it shows
 
@@ -48,6 +60,7 @@ OpenWrt 23.05 and 24.10:
 
 ```sh
 opkg install ./maofan-data_*.ipk ./luci-app-maofan_*.ipk ./luci-theme-maofan_*.ipk
+opkg install ./luci-i18n-maofan-ko_*.ipk ./luci-i18n-maofan-theme-ko_*.ipk   # Korean, optional
 ```
 
 Then switch the theme on:
@@ -56,7 +69,12 @@ Then switch the theme on:
 uci set luci.main.mediaurlbase='/luci-static/maofan'; uci commit luci
 ```
 
-To go back, set it to `/luci-static/bootstrap`. If you add the packages to an OpenWrt source tree instead, copy `packages/` to
+To go back, set it to `/luci-static/bootstrap`.
+
+For Korean, also install the official `luci-i18n-base-ko` package, which translates LuCI's own menus, and run
+`uci set luci.main.lang='ko'; uci commit luci`. For Chinese, use the `zh-cn` packages.
+
+If you add the packages to an OpenWrt source tree instead, copy `packages/` to
 `package/maofan/`.
 
 ## Settings
@@ -69,7 +87,7 @@ The gear button covers the common ones. The rest are in `/etc/config/maofan`:
 | `interval` | `5` | Seconds between samples, 1 to 30 |
 | `history_minutes` | `15` | Length of the live graph |
 | `collector` | `1` | `0` turns the background collector off |
-| `wallpaper_mode` | `local` | `local` uses images in `/www/luci-static/maofan/background/`, `gradient` never does |
+| `wallpaper_mode` | `local` | `local` uses images in `/www/luci-static/maofan/background/`, `gradient` uses only the built-in gradients |
 | `wifi_query` | `auto` | `ubus` or `cli` to force how Wi-Fi details are read |
 
 Hardware flow offloading can make per-device traffic read too low, because offloaded packets skip the kernel counters.
