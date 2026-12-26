@@ -5,3 +5,6 @@ Copyright 2012 David Menting <david@nut-bolt.nl>
 Copyright 2008-2022 Jo-Philipp Wich <jo@mein.io>
 See retained source headers for additional Bootstrap CSS author notices.
 OpenWrt marks remain property of their respective owners.
+
+Modified by ouor, 2026: English source text, Korean translation, connected devices card, and removal of
+self-update, STUN/NAT detection, remote wallpapers and PON support. See README.md.
